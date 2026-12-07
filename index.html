@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#21132d">
+    <title>KickVault | Catálogo de zapatillas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+    {% set logo = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796448541/DLEx5-Photoroom_gukjv2.png' %}
+
+    <header class="cabecera">
+        <div class="contenedor cabecera-interior">
+            <a class="logo-enlace" href="{{ url_for('inicio') }}" aria-label="KickVault, inicio">
+                <img class="logo" src="{{ logo }}" alt="KickVault">
+            </a>
+            <button class="tema" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+                ☀
+            </button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        {% set disponibles = productos | selectattr('tallas') | list %}
+
+        {% if disponibles %}
+            {% set destacado = disponibles[0] %}
+            <section class="portada" aria-labelledby="modelo-destacado">
+                <div class="portada-texto">
+                    <span class="marca">{{ destacado.marca }}</span>
+                    <h1 id="modelo-destacado">{{ destacado.nombre }}</h1>
+                    <p class="precio-portada">{{ destacado.precio }}</p>
+
+                    <a class="boton boton-lima"
+                       href="{{ url_for('producto', id=destacado.id) }}">
+                        Elegir mi talla <span aria-hidden="true">↗</span>
+                    </a>
+                </div>
+
+                <a class="portada-foto"
+                   href="{{ url_for('producto', id=destacado.id) }}"
+                   aria-label="Ver {{ destacado.nombre }}">
+                    <img src="{{ destacado.imagen }}"
+                         alt="{{ destacado.nombre }}"
+                         fetchpriority="high">
+                </a>
+            </section>
+        {% endif %}
+
+        <section class="catalogo" aria-labelledby="titulo-catalogo">
+            <div class="catalogo-cabecera">
+                <h2 id="titulo-catalogo">Explora los pares</h2>
+
+                <label class="busqueda">
+                    <span aria-hidden="true">⌕</span>
+                    <input id="buscar" type="search"
+                           placeholder="Busca un modelo o marca"
+                           aria-label="Buscar un modelo o marca">
+                </label>
+            </div>
+
+            <div class="filtros" role="group" aria-label="Filtrar por marca">
+                <button type="button" class="filtro" data-marca="" aria-pressed="true">
+                    Todas
+                </button>
+
+                {% for marca in productos | map(attribute='marca') | unique %}
+                    <button type="button" class="filtro"
+                            data-marca="{{ marca }}" aria-pressed="false">
+                        {{ marca }}
+                    </button>
+                {% endfor %}
+            </div>
+
+            <p id="resultado-busqueda" class="resultado" role="status"></p>
+
+            <div class="rejilla" id="productos">
+                {% for par in productos %}
+                    <a class="tarjeta"
+                       href="{{ url_for('producto', id=par.id) }}"
+                       data-nombre="{{ par.nombre }}"
+                       data-marca="{{ par.marca }}">
+                        <div class="tarjeta-foto">
+                            <img src="{{ par.imagen }}"
+                                 alt="{{ par.nombre }}"
+                                 loading="lazy">
+                            {% if not par.tallas %}
+                                <span class="etiqueta-agotado">Agotado</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="tarjeta-info">
+                            <span class="marca">{{ par.marca }}</span>
+                            <h3>{{ par.nombre }}</h3>
+                            <div class="tarjeta-pie">
+                                <strong>{{ par.precio }}</strong>
+                                <span class="flecha" aria-hidden="true">↗</span>
+                            </div>
+                        </div>
+                    </a>
+                {% else %}
+                    <p>Pronto encontrarás nuevos pares aquí.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <a class="contacto"
+       href="https://wa.me/573145691025?text=Hola%2C%20KickVault.%20Vi%20su%20cat%C3%A1logo%20y%20tengo%20una%20pregunta."
+       target="_blank" rel="noopener">
+        WhatsApp ↗
+    </a>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#21132d">
+    <title>{{ producto.nombre }} | KickVault</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+
+<body>
+    {% set logo = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796448541/DLEx5-Photoroom_gukjv2.png' %}
+
+    <header class="cabecera">
+        <div class="contenedor cabecera-interior">
+            <a class="logo-enlace" href="{{ url_for('inicio') }}" aria-label="KickVault, inicio">
+                <img class="logo" src="{{ logo }}" alt="KickVault">
+            </a>
+            <button class="tema" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+                ☀
+            </button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <a class="volver" href="{{ url_for('inicio') }}">← Volver al catálogo</a>
+
+        <section class="ficha" aria-labelledby="nombre-par">
+            <div class="galeria">
+                <div class="foto-principal">
+                    <img src="{{ producto.imagen }}"
+                         alt="{{ producto.nombre }}"
+                         fetchpriority="high">
+                </div>
+
+                {% if producto.video %}
+                    <video class="video-par" controls muted playsinline loop
+                           preload="metadata" aria-label="Video de {{ producto.nombre }}">
+                        <source src="{{ producto.video }}">
+                    </video>
+                {% endif %}
+            </div>
+
+            <div class="panel">
+                <span class="marca">{{ producto.marca }}</span>
+                <h1 id="nombre-par">{{ producto.nombre }}</h1>
+                <p class="precio-ficha">{{ producto.precio }}</p>
+
+                {% if producto.tallas %}
+                    <form id="pedido"
+                          data-nombre="{{ producto.nombre }}"
+                          data-precio="{{ producto.precio }}">
+                        <fieldset>
+                            <legend>Elige tu talla <small>EU</small></legend>
+
+                            <div class="tallas">
+                                {% for talla in producto.tallas %}
+                                    <label class="talla">
+                                        <input type="radio" name="talla"
+                                               value="{{ talla }}" required>
+                                        <span>{{ talla }}</span>
+                                    </label>
+                                {% endfor %}
+                            </div>
+                        </fieldset>
+
+                        <p id="estado-talla" class="estado-talla" aria-live="polite">
+                            Selecciona la talla que quieres consultar.
+                        </p>
+
+                        <button class="boton boton-lima boton-pedido" type="submit">
+                            <span id="texto-pedido">Consultar por WhatsApp</span>
+                            <span aria-hidden="true">↗</span>
+                        </button>
+                    </form>
+                {% else %}
+                    <p class="agotado">Este par está agotado por el momento.</p>
+                {% endif %}
+
+                {% if producto.incluye %}
+                    <details class="acordeon kit" open>
+                        <summary>
+                            <span>¿Qué viene con el par?</span>
+                            <span class="icono-mas" aria-hidden="true">+</span>
+                        </summary>
+                        <ul class="lista-kit">
+                            {% for accesorio in producto.incluye %}
+                                <li>{{ accesorio }}</li>
+                            {% endfor %}
+                        </ul>
+                    </details>
+                {% endif %}
+
+                {% if producto.descripcion %}
+                    <details class="acordeon">
+                        <summary>
+                            <span>Detalles del modelo</span>
+                            <span class="icono-mas" aria-hidden="true">+</span>
+                        </summary>
+                        <p class="descripcion">{{ producto.descripcion }}</p>
+                    </details>
+                {% endif %}
+            </div>
+        </section>
+
+        {% if relacionados %}
+            <section class="catalogo">
+                <h2>Más de {{ producto.marca }}</h2>
+                <div class="rejilla">
+                    {% for par in relacionados %}
+                        <a class="tarjeta" href="{{ url_for('producto', id=par.id) }}">
+                            <div class="tarjeta-foto">
+                                <img src="{{ par.imagen }}" alt="{{ par.nombre }}" loading="lazy">
+                            </div>
+                            <div class="tarjeta-info">
+                                <span class="marca">{{ par.marca }}</span>
+                                <h3>{{ par.nombre }}</h3>
+                                <div class="tarjeta-pie">
+                                    <strong>{{ par.precio }}</strong>
+                                    <span class="flecha" aria-hidden="true">↗</span>
+                                </div>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+    </main>
+</body>
+</html>
