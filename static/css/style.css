@@ -1,5 +1,5 @@
 /* ==================================================
-   KICKVAULT · ESTILOS GENERALES
+   KICKVAULT · BLANCO Y NEGRO
    ================================================== */
 
 *,
@@ -13,41 +13,39 @@
 }
 
 body {
-    --fondo: #171020;
-    --panel: #2a2034;
-    --panel-alto: #382942;
-    --texto: #fff6ec;
-    --suave: #d2c2d7;
-    --linea: #594461;
-    --acento: #d7fa70;
-    --sobre-acento: #22280f;
-    --resplandor: #593763;
-    --sombra: #100a1880;
+    color-scheme: dark;
+    --fondo: #101010;
+    --panel: #191919;
+    --panel-alto: #252525;
+    --texto: #fafafa;
+    --suave: #c8c8c8;
+    --linea: #525252;
+    --acento: #ffffff;
+    --sobre-acento: #121212;
+    --resplandor: #303030;
+    --sombra: rgb(0 0 0 / 50%);
 
     margin: 0;
     min-height: 100vh;
     color: var(--texto);
     background:
-        radial-gradient(
-            ellipse at 8% 8%,
-            var(--resplandor),
-            transparent 39rem
-        ),
+        radial-gradient(ellipse at 8% 8%, var(--resplandor), transparent 39rem),
         var(--fondo);
     font: 500 18px/1.55 "DM Sans", Arial, sans-serif;
 }
 
 body.tema-claro {
-    --fondo: #f1e8dd;
-    --panel: #fff8ed;
-    --panel-alto: #f1e1ea;
-    --texto: #312139;
-    --suave: #674d69;
-    --linea: #c9b5c5;
-    --acento: #4c285e;
-    --sobre-acento: #fff7ee;
-    --resplandor: #ddbed8;
-    --sombra: #4e2d4922;
+    color-scheme: light;
+    --fondo: #f5f5f5;
+    --panel: #ffffff;
+    --panel-alto: #ececec;
+    --texto: #151515;
+    --suave: #505050;
+    --linea: #bbbbbb;
+    --acento: #141414;
+    --sobre-acento: #ffffff;
+    --resplandor: #dedede;
+    --sombra: rgb(0 0 0 / 13%);
 }
 
 button,
@@ -97,21 +95,14 @@ main {
     padding-bottom: 100px;
 }
 
-/* ==================================================
-   CABECERA · LOGO GRANDE Y CENTRADO
-   ================================================== */
+/* CABECERA Y LOGO */
 
 .cabecera {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-bottom: 1px solid #ffffff55;
-    background: linear-gradient(
-        110deg,
-        #a994c3,
-        #f0d8c3 47%,
-        #c7aed3
-    );
+    border-bottom: 1px solid #aaaaaa;
+    background: linear-gradient(110deg, #bbbbbb, #f7f7f7 47%, #c8c8c8);
 }
 
 .cabecera::before {
@@ -123,7 +114,7 @@ main {
     background: repeating-linear-gradient(
         -35deg,
         transparent 0 34px,
-        #ffffff22 35px,
+        rgb(255 255 255 / 18%) 35px,
         transparent 37px 72px
     );
     transform: rotate(-4deg);
@@ -146,16 +137,14 @@ main {
     margin-inline: auto;
 }
 
-/* La versión recortada elimina el espacio sobrante del PNG.
-   El src original del HTML sigue sirviendo como imagen base. */
 .cabecera .logo {
     content: url("https://res.cloudinary.com/mgqbdz81/image/upload/e_trim/v1796448541/DLEx5-Photoroom_gukjv2.png");
     display: block;
     width: 100%;
     height: auto;
     max-height: 320px;
-    padding: 0;
     margin: 0;
+    padding: 0;
     object-fit: contain;
     object-position: center;
     filter: drop-shadow(0 6px 1px rgb(255 255 255 / 28%));
@@ -171,17 +160,20 @@ main {
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 1px solid #563a6060;
+    border: 1px solid #777777;
     border-radius: 50%;
-    color: #33203e;
-    background: #fff7eecc;
+    color: #222222;
+    background: rgb(255 255 255 / 85%);
     font-size: 1.35rem;
     line-height: 1;
 }
 
-/* ==================================================
-   PORTADA · PAR DESTACADO
-   ================================================== */
+.cabecera a:focus-visible,
+.cabecera button:focus-visible {
+    outline-color: #151515;
+}
+
+/* PORTADA Y PAR DESTACADO */
 
 .portada {
     display: grid;
@@ -190,11 +182,7 @@ main {
     overflow: hidden;
     border: 1px solid var(--linea);
     border-radius: 30px;
-    background: linear-gradient(
-        135deg,
-        var(--panel-alto),
-        var(--panel)
-    );
+    background: linear-gradient(135deg, var(--panel-alto), var(--panel));
     box-shadow: 0 18px 55px var(--sombra);
 }
 
@@ -231,7 +219,7 @@ main {
     display: block;
     min-height: 280px;
     overflow: hidden;
-    background: #c9beca;
+    background: #dadada;
 }
 
 .portada-foto img {
@@ -242,9 +230,7 @@ main {
     object-fit: cover;
 }
 
-/* ==================================================
-   BOTONES
-   ================================================== */
+/* BOTONES */
 
 .boton {
     position: relative;
@@ -263,6 +249,7 @@ main {
     text-decoration: none;
 }
 
+/* Esta clase ya se usa en los HTML para los botones principales. */
 .boton-lima {
     color: var(--sobre-acento);
     background: var(--acento);
@@ -277,7 +264,7 @@ main {
     background: linear-gradient(
         105deg,
         transparent 25%,
-        #ffffff66,
+        rgb(128 128 128 / 28%),
         transparent 75%
     );
     transform: translateX(-125%);
@@ -288,9 +275,7 @@ main {
     transform: scale(.96);
 }
 
-/* ==================================================
-   CATÁLOGO · BUSCADOR Y FILTROS
-   ================================================== */
+/* BUSCADOR Y FILTROS */
 
 .catalogo {
     margin-top: clamp(36px, 6vw, 72px);
@@ -384,16 +369,11 @@ main {
     display: none;
 }
 
-/* ==================================================
-   TARJETAS DE ZAPATILLAS
-   ================================================== */
+/* TARJETAS DEL CATÁLOGO */
 
 .rejilla {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(min(245px, 100%), 1fr)
-    );
+    grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
     gap: 20px;
 }
 
@@ -412,7 +392,7 @@ main {
 .tarjeta-foto {
     position: relative;
     overflow: hidden;
-    background: #c9beca;
+    background: #dadada;
 }
 
 .tarjeta-foto img {
@@ -428,8 +408,8 @@ main {
     left: 12px;
     padding: 4px 11px;
     border-radius: 999px;
-    color: #fff;
-    background: #3a283f;
+    color: #ffffff;
+    background: #282828;
     font-size: .85rem;
 }
 
@@ -472,19 +452,17 @@ main {
     right: 18px;
     bottom: 16px;
     padding: 12px 19px;
-    border: 1px solid #ffffff55;
+    border: 1px solid var(--linea);
     border-radius: 999px;
-    color: #17230e;
-    background: #d7fa70;
-    box-shadow: 0 8px 25px #120e1a55;
+    color: var(--sobre-acento);
+    background: var(--acento);
+    box-shadow: 0 8px 25px rgb(0 0 0 / 33%);
     font-size: 1rem;
     font-weight: 700;
     text-decoration: none;
 }
 
-/* ==================================================
-   FICHA INDIVIDUAL DEL PRODUCTO
-   ================================================== */
+/* FICHA INDIVIDUAL DE CADA PAR */
 
 .volver {
     display: inline-block;
@@ -523,11 +501,7 @@ main {
     padding: clamp(21px, 3.5vw, 42px);
     border: 1px solid var(--linea);
     border-radius: 25px;
-    background: linear-gradient(
-        150deg,
-        var(--panel-alto),
-        var(--panel) 60%
-    );
+    background: linear-gradient(150deg, var(--panel-alto), var(--panel) 60%);
 }
 
 .panel h1 {
@@ -537,9 +511,7 @@ main {
     letter-spacing: -.025em;
 }
 
-/* ==================================================
-   SELECTOR DE TALLAS
-   ================================================== */
+/* SELECTOR DE TALLAS */
 
 fieldset {
     margin: 0;
@@ -556,7 +528,7 @@ legend {
 
 legend small {
     color: var(--suave);
-    font: 700 .9rem "DM Sans", sans-serif;
+    font: 700 .9rem "DM Sans", Arial, sans-serif;
 }
 
 .talla {
@@ -624,9 +596,7 @@ legend small {
     font-weight: 700;
 }
 
-/* ==================================================
-   KIT Y DESCRIPCIÓN DESPLEGABLES
-   ================================================== */
+/* KIT Y DESCRIPCIÓN DESPLEGABLES */
 
 .acordeon {
     margin-top: 20px;
@@ -689,16 +659,13 @@ legend small {
     color: var(--suave);
 }
 
-/* ==================================================
-   ANIMACIONES
-   ================================================== */
+/* ANIMACIONES */
 
 @keyframes entrar {
     from {
         opacity: 0;
         transform: translateY(15px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -709,11 +676,9 @@ legend small {
     0% {
         transform: scale(.88);
     }
-
     65% {
         transform: scale(1.09);
     }
-
     100% {
         transform: scale(1);
     }
@@ -744,8 +709,8 @@ legend small {
     .talla span {
         transition:
             transform .2s ease,
-            background-color .2s,
-            box-shadow .2s;
+            background-color .2s ease,
+            box-shadow .2s ease;
     }
 
     .tarjeta,
@@ -753,8 +718,8 @@ legend small {
     .portada-foto img {
         transition:
             transform .35s ease,
-            box-shadow .35s,
-            border-color .25s;
+            box-shadow .35s ease,
+            border-color .25s ease;
     }
 
     .talla input:checked + span {
@@ -819,9 +784,7 @@ legend small {
     }
 }
 
-/* ==================================================
-   CELULARES Y TABLETS
-   ================================================== */
+/* CELULARES Y TABLETS */
 
 @media (max-width: 760px) {
     .contenedor {
@@ -839,7 +802,6 @@ legend small {
     }
 
     .cabecera .logo {
-        width: 100%;
         max-height: 240px;
     }
 
