@@ -3,47 +3,227 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#21132d">
+    <meta name="theme-color" content="#101010">
+
     <title>{{ producto.nombre }} | KickVault</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <script
+        src="{{ url_for('static', filename='js/script.js') }}"
+        defer
+    ></script>
+
+    <style>
+        /* El ancho de la foto se adapta a la columna de la ficha. */
+        .ficha > .galeria {
+            min-width: 0;
+        }
+
+        .af1-carrusel {
+            overflow: hidden;
+            border: 1px solid var(--linea);
+            border-radius: 25px;
+            background: var(--panel);
+        }
+
+        /* El desplazamiento táctil lo maneja el propio navegador. */
+        .af1-pista {
+            display: flex;
+            width: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+        }
+
+        .af1-pista::-webkit-scrollbar {
+            display: none;
+        }
+
+        .af1-pista:focus-visible {
+            outline: 2px solid var(--acento);
+            outline-offset: -3px;
+        }
+
+        .af1-foto {
+            flex: 0 0 100%;
+            min-width: 0;
+            margin: 0;
+            scroll-snap-align: start;
+        }
+
+        .af1-foto img {
+            display: block;
+            width: 100%;
+            height: clamp(280px, 62vh, 620px);
+            object-fit: contain;
+        }
+
+        .af1-controles {
+            display: flex;
+            gap: 8px;
+            padding: 12px;
+            border-top: 1px solid var(--linea);
+        }
+
+        .af1-controles button {
+            flex: 1;
+            min-height: 44px;
+            padding: 8px 12px;
+            border: 1px solid var(--linea);
+            border-radius: 12px;
+            color: var(--texto);
+            background: var(--panel);
+            font: inherit;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .af1-controles button[aria-pressed="true"] {
+            border-color: var(--acento);
+            color: var(--sobre-acento);
+            background: var(--acento);
+        }
+
+        @media (max-width: 760px) {
+            .af1-foto img {
+                height: clamp(250px, 52vh, 460px);
+            }
+        }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .af1-controles button {
+                transition:
+                    background-color .2s ease,
+                    color .2s ease,
+                    transform .2s ease;
+            }
+
+            .af1-controles button:active {
+                transform: scale(.97);
+            }
+        }
+    </style>
 </head>
 
 <body>
     {% set logo = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796448541/DLEx5-Photoroom_gukjv2.png' %}
+    {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796784112/Estuche_AF1_con_seis_placas_y_llavero_simip3.png' %}
 
     <header class="cabecera">
         <div class="contenedor cabecera-interior">
-            <a class="logo-enlace" href="{{ url_for('inicio') }}" aria-label="KickVault, inicio">
+            <a
+                class="logo-enlace"
+                href="{{ url_for('inicio') }}"
+                aria-label="KickVault, inicio"
+            >
                 <img class="logo" src="{{ logo }}" alt="KickVault">
             </a>
-            <button class="tema" type="button" aria-label="Cambiar tema" title="Cambiar tema">
+
+            <button
+                class="tema"
+                type="button"
+                aria-label="Cambiar tema"
+                title="Cambiar tema"
+            >
                 ☀
             </button>
         </div>
     </header>
 
     <main class="contenedor">
-        <a class="volver" href="{{ url_for('inicio') }}">← Volver al catálogo</a>
+        <a class="volver" href="{{ url_for('inicio') }}">
+            ← Volver al catálogo
+        </a>
 
         <section class="ficha" aria-labelledby="nombre-par">
             <div class="galeria">
-                <div class="foto-principal">
-                    <img src="{{ producto.imagen }}"
-                         alt="{{ producto.nombre }}"
-                         fetchpriority="high">
-                </div>
+
+                {# El estuche corresponde a las Air Force 1 '07, ID 1. #}
+                {% if producto.id == 1 %}
+                    <section
+                        class="af1-carrusel"
+                        aria-label="Fotos de las zapatillas y sus accesorios"
+                    >
+                        <div
+                            id="af1-pista"
+                            class="af1-pista"
+                            role="group"
+                            aria-label="Galería de dos fotos"
+                            tabindex="0"
+                        >
+                            <figure class="af1-foto">
+                                <img
+                                    src="{{ producto.imagen }}"
+                                    alt="{{ producto.nombre }}"
+                                    fetchpriority="high"
+                                >
+                            </figure>
+
+                            <figure class="af1-foto">
+                                <img
+                                    src="{{ foto_accesorios }}"
+                                    alt="Estuche de accesorios de las Air Force 1 con seis placas y llavero"
+                                >
+                            </figure>
+                        </div>
+
+                        <div
+                            class="af1-controles"
+                            role="group"
+                            aria-label="Elegir foto"
+                        >
+                            <button
+                                type="button"
+                                data-foto="0"
+                                aria-controls="af1-pista"
+                                aria-pressed="true"
+                            >
+                                Zapatilla
+                            </button>
+
+                            <button
+                                type="button"
+                                data-foto="1"
+                                aria-controls="af1-pista"
+                                aria-pressed="false"
+                            >
+                                Accesorios
+                            </button>
+                        </div>
+                    </section>
+                {% else %}
+                    <div class="foto-principal">
+                        <img
+                            src="{{ producto.imagen }}"
+                            alt="{{ producto.nombre }}"
+                            fetchpriority="high"
+                        >
+                    </div>
+                {% endif %}
 
                 {% if producto.video %}
-                    <video class="video-par" controls muted playsinline loop
-                           preload="metadata" aria-label="Video de {{ producto.nombre }}">
+                    <video
+                        class="video-par"
+                        controls
+                        muted
+                        playsinline
+                        loop
+                        preload="metadata"
+                        aria-label="Video de {{ producto.nombre }}"
+                    >
                         <source src="{{ producto.video }}">
                     </video>
                 {% endif %}
@@ -51,38 +231,55 @@
 
             <div class="panel">
                 <span class="marca">{{ producto.marca }}</span>
+
                 <h1 id="nombre-par">{{ producto.nombre }}</h1>
+
                 <p class="precio-ficha">{{ producto.precio }}</p>
 
                 {% if producto.tallas %}
-                    <form id="pedido"
-                          data-nombre="{{ producto.nombre }}"
-                          data-precio="{{ producto.precio }}">
+                    <form
+                        id="pedido"
+                        data-nombre="{{ producto.nombre }}"
+                        data-precio="{{ producto.precio }}"
+                    >
                         <fieldset>
                             <legend>Elige tu talla <small>EU</small></legend>
 
                             <div class="tallas">
                                 {% for talla in producto.tallas %}
                                     <label class="talla">
-                                        <input type="radio" name="talla"
-                                               value="{{ talla }}" required>
+                                        <input
+                                            type="radio"
+                                            name="talla"
+                                            value="{{ talla }}"
+                                            required
+                                        >
                                         <span>{{ talla }}</span>
                                     </label>
                                 {% endfor %}
                             </div>
                         </fieldset>
 
-                        <p id="estado-talla" class="estado-talla" aria-live="polite">
+                        <p
+                            id="estado-talla"
+                            class="estado-talla"
+                            aria-live="polite"
+                        >
                             Selecciona la talla que quieres consultar.
                         </p>
 
-                        <button class="boton boton-lima boton-pedido" type="submit">
+                        <button
+                            class="boton boton-lima boton-pedido"
+                            type="submit"
+                        >
                             <span id="texto-pedido">Consultar por WhatsApp</span>
                             <span aria-hidden="true">↗</span>
                         </button>
                     </form>
                 {% else %}
-                    <p class="agotado">Este par está agotado por el momento.</p>
+                    <p class="agotado">
+                        Este par está agotado por el momento.
+                    </p>
                 {% endif %}
 
                 {% if producto.incluye %}
@@ -91,6 +288,7 @@
                             <span>¿Qué viene con el par?</span>
                             <span class="icono-mas" aria-hidden="true">+</span>
                         </summary>
+
                         <ul class="lista-kit">
                             {% for accesorio in producto.incluye %}
                                 <li>{{ accesorio }}</li>
@@ -105,6 +303,7 @@
                             <span>Detalles del modelo</span>
                             <span class="icono-mas" aria-hidden="true">+</span>
                         </summary>
+
                         <p class="descripcion">{{ producto.descripcion }}</p>
                     </details>
                 {% endif %}
@@ -114,15 +313,25 @@
         {% if relacionados %}
             <section class="catalogo">
                 <h2>Más de {{ producto.marca }}</h2>
+
                 <div class="rejilla">
                     {% for par in relacionados %}
-                        <a class="tarjeta" href="{{ url_for('producto', id=par.id) }}">
+                        <a
+                            class="tarjeta"
+                            href="{{ url_for('producto', id=par.id) }}"
+                        >
                             <div class="tarjeta-foto">
-                                <img src="{{ par.imagen }}" alt="{{ par.nombre }}" loading="lazy">
+                                <img
+                                    src="{{ par.imagen }}"
+                                    alt="{{ par.nombre }}"
+                                    loading="lazy"
+                                >
                             </div>
+
                             <div class="tarjeta-info">
                                 <span class="marca">{{ par.marca }}</span>
                                 <h3>{{ par.nombre }}</h3>
+
                                 <div class="tarjeta-pie">
                                     <strong>{{ par.precio }}</strong>
                                     <span class="flecha" aria-hidden="true">↗</span>
@@ -134,5 +343,41 @@
             </section>
         {% endif %}
     </main>
+
+    {% if producto.id == 1 %}
+        <script>
+            (() => {
+                const pista = document.getElementById("af1-pista");
+                const botones = document.querySelectorAll(".af1-controles [data-foto]");
+                const movimientoReducido = window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                );
+
+                function actualizarBotones() {
+                    const indice = Math.round(pista.scrollLeft / pista.clientWidth);
+
+                    botones.forEach(boton => {
+                        const seleccionado = Number(boton.dataset.foto) === indice;
+                        boton.setAttribute("aria-pressed", String(seleccionado));
+                    });
+                }
+
+                botones.forEach(boton => {
+                    boton.addEventListener("click", () => {
+                        const indice = Number(boton.dataset.foto);
+
+                        pista.scrollTo({
+                            left: indice * pista.clientWidth,
+                            behavior: movimientoReducido.matches ? "auto" : "smooth"
+                        });
+                    });
+                });
+
+                pista.addEventListener("scroll", actualizarBotones, { passive: true });
+                window.addEventListener("resize", actualizarBotones);
+                actualizarBotones();
+            })();
+        </script>
+    {% endif %}
 </body>
 </html>
