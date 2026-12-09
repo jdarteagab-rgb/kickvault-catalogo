@@ -9,38 +9,34 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet"
     >
-
     <link
         rel="stylesheet"
         href="{{ url_for('static', filename='css/style.css') }}"
     >
-
     <script
         src="{{ url_for('static', filename='js/script.js') }}"
         defer
     ></script>
 
     <style>
-        /* El ancho de la foto se adapta a la columna de la ficha. */
         .ficha > .galeria {
             min-width: 0;
         }
 
-        .af1-carrusel {
+        .carrusel-producto {
             overflow: hidden;
             border: 1px solid var(--linea);
             border-radius: 25px;
             background: var(--panel);
         }
 
-        /* El desplazamiento táctil lo maneja el propio navegador. */
-        .af1-pista {
+        .carrusel-pista {
             display: flex;
+            align-items: flex-start;
             width: 100%;
             overflow-x: auto;
             scroll-snap-type: x mandatory;
@@ -48,37 +44,36 @@
             scrollbar-width: none;
         }
 
-        .af1-pista::-webkit-scrollbar {
+        .carrusel-pista::-webkit-scrollbar {
             display: none;
         }
 
-        .af1-pista:focus-visible {
+        .carrusel-pista:focus-visible {
             outline: 2px solid var(--acento);
             outline-offset: -3px;
         }
 
-        .af1-foto {
+        .carrusel-foto {
             flex: 0 0 100%;
             min-width: 0;
             margin: 0;
             scroll-snap-align: start;
         }
 
-        .af1-foto img {
+        .carrusel-foto img {
             display: block;
             width: 100%;
-            height: clamp(280px, 62vh, 620px);
-            object-fit: contain;
+            height: auto;
         }
 
-        .af1-controles {
+        .carrusel-controles {
             display: flex;
             gap: 8px;
             padding: 12px;
             border-top: 1px solid var(--linea);
         }
 
-        .af1-controles button {
+        .carrusel-controles button {
             flex: 1;
             min-height: 44px;
             padding: 8px 12px;
@@ -91,27 +86,21 @@
             cursor: pointer;
         }
 
-        .af1-controles button[aria-pressed="true"] {
+        .carrusel-controles button[aria-pressed="true"] {
             border-color: var(--acento);
             color: var(--sobre-acento);
             background: var(--acento);
         }
 
-        @media (max-width: 760px) {
-            .af1-foto img {
-                height: clamp(250px, 52vh, 460px);
-            }
-        }
-
         @media (prefers-reduced-motion: no-preference) {
-            .af1-controles button {
+            .carrusel-controles button {
                 transition:
                     background-color .2s ease,
                     color .2s ease,
                     transform .2s ease;
             }
 
-            .af1-controles button:active {
+            .carrusel-controles button:active {
                 transform: scale(.97);
             }
         }
@@ -120,7 +109,20 @@
 
 <body>
     {% set logo = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796448541/DLEx5-Photoroom_gukjv2.png' %}
-    {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796784112/Estuche_AF1_con_seis_placas_y_llavero_simip3.png' %}
+
+    {# Elegir la foto y los accesorios correspondientes a esta ficha. #}
+    {% set foto_accesorios = none %}
+    {% set texto_foto = '' %}
+    {% set accesorios = producto.incluye %}
+
+    {% if producto.marca | trim | lower == 'adidas' %}
+        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796791184/Caja_Adidas_y_calcetines_blancos_doblados_bbqqbw.png' %}
+        {% set texto_foto = 'Caja Adidas con un par de medias blancas dobladas' %}
+        {% set accesorios = ['Caja de la marca Adidas', 'Un par de medias blancas'] %}
+    {% elif producto.id == 1 %}
+        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796784112/Estuche_AF1_con_seis_placas_y_llavero_simip3.png' %}
+        {% set texto_foto = 'Estuche de accesorios de las Air Force 1 con seis placas y llavero' %}
+    {% endif %}
 
     <header class="cabecera">
         <div class="contenedor cabecera-interior">
@@ -151,20 +153,19 @@
         <section class="ficha" aria-labelledby="nombre-par">
             <div class="galeria">
 
-                {# El estuche corresponde a las Air Force 1 '07, ID 1. #}
-                {% if producto.id == 1 %}
+                {% if foto_accesorios %}
                     <section
-                        class="af1-carrusel"
+                        class="carrusel-producto"
                         aria-label="Fotos de las zapatillas y sus accesorios"
                     >
                         <div
-                            id="af1-pista"
-                            class="af1-pista"
+                            id="pista-fotos"
+                            class="carrusel-pista"
                             role="group"
                             aria-label="Galería de dos fotos"
                             tabindex="0"
                         >
-                            <figure class="af1-foto">
+                            <figure class="carrusel-foto">
                                 <img
                                     src="{{ producto.imagen }}"
                                     alt="{{ producto.nombre }}"
@@ -172,23 +173,23 @@
                                 >
                             </figure>
 
-                            <figure class="af1-foto">
+                            <figure class="carrusel-foto">
                                 <img
                                     src="{{ foto_accesorios }}"
-                                    alt="Estuche de accesorios de las Air Force 1 con seis placas y llavero"
+                                    alt="{{ texto_foto }}"
                                 >
                             </figure>
                         </div>
 
                         <div
-                            class="af1-controles"
+                            class="carrusel-controles"
                             role="group"
-                            aria-label="Elegir foto"
+                            aria-label="Elegir foto del producto"
                         >
                             <button
                                 type="button"
                                 data-foto="0"
-                                aria-controls="af1-pista"
+                                aria-controls="pista-fotos"
                                 aria-pressed="true"
                             >
                                 Zapatilla
@@ -197,7 +198,7 @@
                             <button
                                 type="button"
                                 data-foto="1"
-                                aria-controls="af1-pista"
+                                aria-controls="pista-fotos"
                                 aria-pressed="false"
                             >
                                 Accesorios
@@ -231,9 +232,7 @@
 
             <div class="panel">
                 <span class="marca">{{ producto.marca }}</span>
-
                 <h1 id="nombre-par">{{ producto.nombre }}</h1>
-
                 <p class="precio-ficha">{{ producto.precio }}</p>
 
                 {% if producto.tallas %}
@@ -282,7 +281,7 @@
                     </p>
                 {% endif %}
 
-                {% if producto.incluye %}
+                {% if accesorios %}
                     <details class="acordeon kit" open>
                         <summary>
                             <span>¿Qué viene con el par?</span>
@@ -290,7 +289,7 @@
                         </summary>
 
                         <ul class="lista-kit">
-                            {% for accesorio in producto.incluye %}
+                            {% for accesorio in accesorios %}
                                 <li>{{ accesorio }}</li>
                             {% endfor %}
                         </ul>
@@ -344,21 +343,32 @@
         {% endif %}
     </main>
 
-    {% if producto.id == 1 %}
+    {% if foto_accesorios %}
         <script>
             (() => {
-                const pista = document.getElementById("af1-pista");
-                const botones = document.querySelectorAll(".af1-controles [data-foto]");
+                const pista = document.getElementById("pista-fotos");
+                const fotos = [...pista.querySelectorAll(".carrusel-foto")];
+                const botones = document.querySelectorAll(".carrusel-controles button");
                 const movimientoReducido = window.matchMedia(
                     "(prefers-reduced-motion: reduce)"
                 );
 
-                function actualizarBotones() {
-                    const indice = Math.round(pista.scrollLeft / pista.clientWidth);
+                // Ajusta el marco a la foto visible si las dos imágenes
+                // tienen proporciones diferentes.
+                function actualizarCarrusel() {
+                    if (!pista.clientWidth) return;
+
+                    const posicion = Math.round(pista.scrollLeft / pista.clientWidth);
+                    const indice = Math.max(0, Math.min(posicion, fotos.length - 1));
+                    const altura = fotos[indice].getBoundingClientRect().height;
+
+                    if (altura > 0) {
+                        pista.style.height = `${altura}px`;
+                    }
 
                     botones.forEach(boton => {
-                        const seleccionado = Number(boton.dataset.foto) === indice;
-                        boton.setAttribute("aria-pressed", String(seleccionado));
+                        const activo = Number(boton.dataset.foto) === indice;
+                        boton.setAttribute("aria-pressed", String(activo));
                     });
                 }
 
@@ -373,9 +383,13 @@
                     });
                 });
 
-                pista.addEventListener("scroll", actualizarBotones, { passive: true });
-                window.addEventListener("resize", actualizarBotones);
-                actualizarBotones();
+                pista.querySelectorAll("img").forEach(imagen => {
+                    imagen.addEventListener("load", actualizarCarrusel);
+                });
+
+                pista.addEventListener("scroll", actualizarCarrusel, { passive: true });
+                window.addEventListener("resize", actualizarCarrusel);
+                actualizarCarrusel();
             })();
         </script>
     {% endif %}
