@@ -10,17 +10,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
+        rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
     >
-    <link
-        rel="stylesheet"
-        href="{{ url_for('static', filename='css/style.css') }}"
-    >
-    <script
-        src="{{ url_for('static', filename='js/script.js') }}"
-        defer
-    ></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 
     <style>
         .ficha > .galeria {
@@ -120,51 +114,41 @@
         {% set texto_foto = 'Caja Adidas con un par de medias blancas dobladas' %}
         {% set accesorios = ['Caja de la marca Adidas', 'Un par de medias blancas'] %}
 
-    {% elif producto.id == 1 %}
-        {# Air Force 1 '07 blanca con su estuche especial. #}
+    {% elif marca == 'nike' and 'Caja de accesorios' in (producto.incluye or []) %}
+        {# La Air Force 1 blanca tiene el kit completo en su lista de accesorios. #}
         {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796784112/Estuche_AF1_con_seis_placas_y_llavero_simip3.png' %}
         {% set texto_foto = 'Estuche de accesorios de las Air Force 1 con seis placas y llavero' %}
 
-    {% elif marca == 'nike' and producto.id in [7, 8, 9, 10, 11] %}
-        {# Akira, Stüssy, Chrome Hearts y The North Face BAPE. #}
+    {% elif marca == 'nike' %}
         {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796791605/Caja_Nike_Air_Force_1_y_calcetines_oxunwe.png' %}
-        {% set texto_foto = 'Caja Nike incluida con este modelo de Air Force 1' %}
+        {% set texto_foto = 'Caja Nike con un par de medias Nike dobladas' %}
         {% set accesorios = ['Caja de la marca Nike', 'Un par de medias Nike'] %}
+
+    {% elif marca in ['new balance', 'newbalance', 'nb'] %}
+        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796792762/Caja_New_Balance_con_calcetines_blancos_gjigy5.png' %}
+        {% set texto_foto = 'Caja gris New Balance con un par de medias NB blancas dobladas' %}
+        {% set accesorios = ['Caja de la marca New Balance', 'Un par de medias New Balance'] %}
     {% endif %}
 
     <header class="cabecera">
         <div class="contenedor cabecera-interior">
-            <a
-                class="logo-enlace"
-                href="{{ url_for('inicio') }}"
-                aria-label="KickVault, inicio"
-            >
+            <a class="logo-enlace" href="{{ url_for('inicio') }}" aria-label="KickVault, inicio">
                 <img class="logo" src="{{ logo }}" alt="KickVault">
             </a>
 
-            <button
-                class="tema"
-                type="button"
-                aria-label="Cambiar tema"
-                title="Cambiar tema"
-            >
+            <button class="tema" type="button" aria-label="Cambiar tema" title="Cambiar tema">
                 ☀
             </button>
         </div>
     </header>
 
     <main class="contenedor">
-        <a class="volver" href="{{ url_for('inicio') }}">
-            ← Volver al catálogo
-        </a>
+        <a class="volver" href="{{ url_for('inicio') }}">← Volver al catálogo</a>
 
         <section class="ficha" aria-labelledby="nombre-par">
             <div class="galeria">
                 {% if foto_accesorios %}
-                    <section
-                        class="carrusel-producto"
-                        aria-label="Fotos de las zapatillas y sus accesorios"
-                    >
+                    <section class="carrusel-producto" aria-label="Fotos de las zapatillas y sus accesorios">
                         <div
                             id="pista-fotos"
                             class="carrusel-pista"
@@ -181,18 +165,11 @@
                             </figure>
 
                             <figure class="carrusel-foto">
-                                <img
-                                    src="{{ foto_accesorios }}"
-                                    alt="{{ texto_foto }}"
-                                >
+                                <img src="{{ foto_accesorios }}" alt="{{ texto_foto }}">
                             </figure>
                         </div>
 
-                        <div
-                            class="carrusel-controles"
-                            role="group"
-                            aria-label="Elegir foto del producto"
-                        >
+                        <div class="carrusel-controles" role="group" aria-label="Elegir foto del producto">
                             <button
                                 type="button"
                                 data-foto="0"
@@ -214,11 +191,7 @@
                     </section>
                 {% else %}
                     <div class="foto-principal">
-                        <img
-                            src="{{ producto.imagen }}"
-                            alt="{{ producto.nombre }}"
-                            fetchpriority="high"
-                        >
+                        <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" fetchpriority="high">
                     </div>
                 {% endif %}
 
@@ -243,49 +216,31 @@
                 <p class="precio-ficha">{{ producto.precio }}</p>
 
                 {% if producto.tallas %}
-                    <form
-                        id="pedido"
-                        data-nombre="{{ producto.nombre }}"
-                        data-precio="{{ producto.precio }}"
-                    >
+                    <form id="pedido" data-nombre="{{ producto.nombre }}" data-precio="{{ producto.precio }}">
                         <fieldset>
                             <legend>Elige tu talla <small>EU</small></legend>
 
                             <div class="tallas">
                                 {% for talla in producto.tallas %}
                                     <label class="talla">
-                                        <input
-                                            type="radio"
-                                            name="talla"
-                                            value="{{ talla }}"
-                                            required
-                                        >
+                                        <input type="radio" name="talla" value="{{ talla }}" required>
                                         <span>{{ talla }}</span>
                                     </label>
                                 {% endfor %}
                             </div>
                         </fieldset>
 
-                        <p
-                            id="estado-talla"
-                            class="estado-talla"
-                            aria-live="polite"
-                        >
+                        <p id="estado-talla" class="estado-talla" aria-live="polite">
                             Selecciona la talla que quieres consultar.
                         </p>
 
-                        <button
-                            class="boton boton-lima boton-pedido"
-                            type="submit"
-                        >
+                        <button class="boton boton-lima boton-pedido" type="submit">
                             <span id="texto-pedido">Consultar por WhatsApp</span>
                             <span aria-hidden="true">↗</span>
                         </button>
                     </form>
                 {% else %}
-                    <p class="agotado">
-                        Este par está agotado por el momento.
-                    </p>
+                    <p class="agotado">Este par está agotado por el momento.</p>
                 {% endif %}
 
                 {% if accesorios %}
@@ -321,16 +276,9 @@
 
                 <div class="rejilla">
                     {% for par in relacionados %}
-                        <a
-                            class="tarjeta"
-                            href="{{ url_for('producto', id=par.id) }}"
-                        >
+                        <a class="tarjeta" href="{{ url_for('producto', id=par.id) }}">
                             <div class="tarjeta-foto">
-                                <img
-                                    src="{{ par.imagen }}"
-                                    alt="{{ par.nombre }}"
-                                    loading="lazy"
-                                >
+                                <img src="{{ par.imagen }}" alt="{{ par.nombre }}" loading="lazy">
                             </div>
 
                             <div class="tarjeta-info">
@@ -355,9 +303,7 @@
                 const pista = document.getElementById("pista-fotos");
                 const fotos = [...pista.querySelectorAll(".carrusel-foto")];
                 const botones = document.querySelectorAll(".carrusel-controles button");
-                const movimientoReducido = window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                );
+                const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
 
                 function actualizarCarrusel() {
                     if (!pista.clientWidth) return;
