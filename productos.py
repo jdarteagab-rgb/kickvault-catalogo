@@ -14,7 +14,6 @@ productos = [
             "Hebillas AF1",
             "Un par de cordones extra",
             "Hebillas AF1 de diferentes colores",
-            "Protector antiarrugas",
             "Medias"
         ],
         "descripcion": "Nike Air Force 1 calidad 1.1 importada. El clásico que nunca pasa de moda, disponible desde la talla 36 hasta la 44 europea. Suela gruesa y acabados de alta calidad."
@@ -31,8 +30,6 @@ productos = [
             "Caja de la marca",
             "Cordones extra",
             "Stickers de Adidas",
-            "Llavero",
-            "Protector antiarrugas",
             "Un par de medias"
         ],
         "descripcion": "Adidas Campus 00 en colorway beige y negro. Estilo retro de los 80s con materiales premium y suela de goma vulcanizada. Perfectas para el día a día."
@@ -49,8 +46,6 @@ productos = [
             "Caja de la marca",
             "Cordones extra",
             "Stickers de Adidas",
-            "Llavero",
-            "Protector antiarrugas",
             "Un par de medias"
         ],
         "descripcion": "Adidas Campus 00 en colorway beige y verde. Un toque de color a tu outfit con la calidad y comodidad que caracteriza a Adidas."
@@ -66,9 +61,6 @@ productos = [
         "incluye": [
             "Caja de la marca",
             "Cordones extra",
-            "Stickers de Adidas",
-            "Llavero",
-            "Protector antiarrugas",
             "Un par de medias"
         ],
         "descripcion": "Adidas Campus 00 en colorway beige y blanco. La combinación perfecta de elegancia y estilo urbano. Ideales para cualquier ocasión."
@@ -84,9 +76,6 @@ productos = [
         "incluye": [
             "Caja de la marca",
             "Cordones extra",
-            "Stickers de Adidas",
-            "Llavero",
-            "Protector antiarrugas",
             "Un par de medias"
         ],
         "descripcion": "Adidas Centennial 8 Low en blanco y gris. Inspiradas en las canchas de baloncesto de los 70s, con diseño vintage y máxima comodidad."
@@ -101,9 +90,6 @@ productos = [
         "tallas": ["36", "37", "38", "39", "40", "41", "42", "43", "44"],
         "incluye": [
             "Caja de la marca",
-            "Cordones extra",
-            "Llavero",
-            "Protector antiarrugas",
             "Un par de medias"
         ],
         "descripcion": "New Balance 550 en blanco y negro. Un clásico del baloncesto que regresó con todo. Piel premium y suela con amortiguación ENCAP."
