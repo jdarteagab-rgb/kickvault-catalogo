@@ -1,5 +1,5 @@
 /* ==================================================
-   KICKVAULT · BLANCO Y NEGRO
+   KICKVAULT · ESTILO GENERAL
    ================================================== */
 
 *,
@@ -14,6 +14,7 @@
 
 body {
     color-scheme: dark;
+
     --fondo: #101010;
     --panel: #191919;
     --panel-alto: #252525;
@@ -29,13 +30,18 @@ body {
     min-height: 100vh;
     color: var(--texto);
     background:
-        radial-gradient(ellipse at 8% 8%, var(--resplandor), transparent 39rem),
+        radial-gradient(
+            ellipse at 8% 8%,
+            var(--resplandor),
+            transparent 39rem
+        ),
         var(--fondo);
     font: 500 18px/1.55 "DM Sans", Arial, sans-serif;
 }
 
 body.tema-claro {
     color-scheme: light;
+
     --fondo: #f5f5f5;
     --panel: #ffffff;
     --panel-alto: #ececec;
@@ -95,14 +101,21 @@ main {
     padding-bottom: 100px;
 }
 
-/* CABECERA Y LOGO */
+/* ==================================================
+   CABECERA Y LOGO
+   ================================================== */
 
 .cabecera {
     position: relative;
     isolation: isolate;
     overflow: hidden;
     border-bottom: 1px solid #aaaaaa;
-    background: linear-gradient(110deg, #bbbbbb, #f7f7f7 47%, #c8c8c8);
+    background: linear-gradient(
+        110deg,
+        #bbbbbb,
+        #f7f7f7 47%,
+        #c8c8c8
+    );
 }
 
 .cabecera::before {
@@ -173,21 +186,28 @@ main {
     outline-color: #151515;
 }
 
-/* PORTADA Y PAR DESTACADO */
+/* ==================================================
+   PORTADA Y PAR DESTACADO
+   ================================================== */
 
 .portada {
     display: grid;
-    grid-template-columns: .9fr 1.1fr;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
     margin-top: 28px;
     overflow: hidden;
     border: 1px solid var(--linea);
     border-radius: 30px;
-    background: linear-gradient(135deg, var(--panel-alto), var(--panel));
+    background: linear-gradient(
+        135deg,
+        var(--panel-alto),
+        var(--panel)
+    );
     box-shadow: 0 18px 55px var(--sombra);
 }
 
 .portada-texto {
     align-self: center;
+    min-width: 0;
     padding: clamp(26px, 5vw, 72px);
 }
 
@@ -215,22 +235,31 @@ main {
     font-weight: 700;
 }
 
+/* La columna crece con el texto y la foto cubre toda su altura. */
 .portada-foto {
+    position: relative;
     display: block;
+    align-self: stretch;
+    min-width: 0;
     min-height: 280px;
     overflow: hidden;
     background: #dadada;
 }
 
-.portada-foto img {
+.portada .portada-foto img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-    max-height: 465px;
+    max-height: none;
     object-fit: cover;
+    object-position: center;
 }
 
-/* BOTONES */
+/* ==================================================
+   BOTONES
+   ================================================== */
 
 .boton {
     position: relative;
@@ -249,7 +278,6 @@ main {
     text-decoration: none;
 }
 
-/* Esta clase ya se usa en los HTML para los botones principales. */
 .boton-lima {
     color: var(--sobre-acento);
     background: var(--acento);
@@ -275,7 +303,9 @@ main {
     transform: scale(.96);
 }
 
-/* BUSCADOR Y FILTROS */
+/* ==================================================
+   CATÁLOGO, BUSCADOR Y FILTROS
+   ================================================== */
 
 .catalogo {
     margin-top: clamp(36px, 6vw, 72px);
@@ -369,11 +399,16 @@ main {
     display: none;
 }
 
-/* TARJETAS DEL CATÁLOGO */
+/* ==================================================
+   TARJETAS DEL CATÁLOGO
+   ================================================== */
 
 .rejilla {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(245px, 100%), 1fr)
+    );
     gap: 20px;
 }
 
@@ -400,6 +435,7 @@ main {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center;
 }
 
 .etiqueta-agotado {
@@ -438,6 +474,7 @@ main {
 
 .flecha {
     display: grid;
+    flex-shrink: 0;
     place-items: center;
     width: 36px;
     height: 36px;
@@ -462,7 +499,9 @@ main {
     text-decoration: none;
 }
 
-/* FICHA INDIVIDUAL DE CADA PAR */
+/* ==================================================
+   FICHA DEL PRODUCTO Y FOTOS DEL CARRUSEL
+   ================================================== */
 
 .volver {
     display: inline-block;
@@ -473,9 +512,13 @@ main {
 
 .ficha {
     display: grid;
-    grid-template-columns: 1.05fr 1fr;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     align-items: start;
     gap: 26px;
+}
+
+.ficha > .galeria {
+    min-width: 0;
 }
 
 .foto-principal,
@@ -486,13 +529,23 @@ main {
     background: var(--panel);
 }
 
-.foto-principal img,
-.video-par {
+/* El ancho de la ficha determina la altura de la foto.
+   También se aplica al carrusel de las Air Force 1. */
+.ficha .foto-principal img,
+.ficha .af1-carrusel .af1-foto img {
     display: block;
     width: 100%;
+    height: auto;
+    max-height: none;
+}
+
+.ficha .af1-pista {
+    align-items: flex-start;
 }
 
 .video-par {
+    display: block;
+    width: 100%;
     margin-top: 16px;
 }
 
@@ -501,7 +554,11 @@ main {
     padding: clamp(21px, 3.5vw, 42px);
     border: 1px solid var(--linea);
     border-radius: 25px;
-    background: linear-gradient(150deg, var(--panel-alto), var(--panel) 60%);
+    background: linear-gradient(
+        150deg,
+        var(--panel-alto),
+        var(--panel) 60%
+    );
 }
 
 .panel h1 {
@@ -511,9 +568,12 @@ main {
     letter-spacing: -.025em;
 }
 
-/* SELECTOR DE TALLAS */
+/* ==================================================
+   SELECTOR DE TALLAS
+   ================================================== */
 
 fieldset {
+    min-width: 0;
     margin: 0;
     padding: 0;
     border: 0;
@@ -596,7 +656,9 @@ legend small {
     font-weight: 700;
 }
 
-/* KIT Y DESCRIPCIÓN DESPLEGABLES */
+/* ==================================================
+   KIT Y DESCRIPCIÓN DESPLEGABLES
+   ================================================== */
 
 .acordeon {
     margin-top: 20px;
@@ -659,7 +721,9 @@ legend small {
     color: var(--suave);
 }
 
-/* ANIMACIONES */
+/* ==================================================
+   ANIMACIONES
+   ================================================== */
 
 @keyframes entrar {
     from {
@@ -784,7 +848,9 @@ legend small {
     }
 }
 
-/* CELULARES Y TABLETS */
+/* ==================================================
+   CELULARES Y TABLETS
+   ================================================== */
 
 @media (max-width: 760px) {
     .contenedor {
@@ -814,7 +880,7 @@ legend small {
 
     .portada,
     .ficha {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .portada {
@@ -822,12 +888,10 @@ legend small {
         border-radius: 23px;
     }
 
+    /* En celular la foto queda debajo del texto y ocupa todo el ancho. */
     .portada-foto {
         min-height: 0;
-    }
-
-    .portada-foto img {
-        height: clamp(200px, 51vw, 330px);
+        aspect-ratio: 4 / 3;
     }
 
     .portada h1 {
@@ -871,11 +935,6 @@ legend small {
 
     .ficha {
         gap: 15px;
-    }
-
-    .foto-principal img {
-        max-height: 52vh;
-        object-fit: contain;
     }
 }
 
