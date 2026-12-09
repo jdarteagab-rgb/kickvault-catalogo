@@ -110,18 +110,26 @@
 <body>
     {% set logo = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796448541/DLEx5-Photoroom_gukjv2.png' %}
 
-    {# Elegir la foto y los accesorios correspondientes a esta ficha. #}
     {% set foto_accesorios = none %}
     {% set texto_foto = '' %}
     {% set accesorios = producto.incluye %}
+    {% set marca = producto.marca | trim | lower %}
 
-    {% if producto.marca | trim | lower == 'adidas' %}
+    {% if marca == 'adidas' %}
         {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796791184/Caja_Adidas_y_calcetines_blancos_doblados_bbqqbw.png' %}
         {% set texto_foto = 'Caja Adidas con un par de medias blancas dobladas' %}
         {% set accesorios = ['Caja de la marca Adidas', 'Un par de medias blancas'] %}
+
     {% elif producto.id == 1 %}
+        {# Air Force 1 '07 blanca con su estuche especial. #}
         {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796784112/Estuche_AF1_con_seis_placas_y_llavero_simip3.png' %}
         {% set texto_foto = 'Estuche de accesorios de las Air Force 1 con seis placas y llavero' %}
+
+    {% elif marca == 'nike' and producto.id in [7, 8, 9, 10] %}
+        {# Akira, Stüssy, Chrome Hearts y The North Face BAPE. #}
+        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796791456/a637f449b82f0c0dd5db9a29531c9b4d_esckr1.jpg' %}
+        {% set texto_foto = 'Caja Nike incluida con este modelo de Air Force 1' %}
+        {% set accesorios = ['Caja de la marca Nike', 'Un par de medias Nike'] %}
     {% endif %}
 
     <header class="cabecera">
@@ -152,7 +160,6 @@
 
         <section class="ficha" aria-labelledby="nombre-par">
             <div class="galeria">
-
                 {% if foto_accesorios %}
                     <section
                         class="carrusel-producto"
@@ -302,7 +309,6 @@
                             <span>Detalles del modelo</span>
                             <span class="icono-mas" aria-hidden="true">+</span>
                         </summary>
-
                         <p class="descripcion">{{ producto.descripcion }}</p>
                     </details>
                 {% endif %}
@@ -353,8 +359,6 @@
                     "(prefers-reduced-motion: reduce)"
                 );
 
-                // Ajusta el marco a la foto visible si las dos imágenes
-                // tienen proporciones diferentes.
                 function actualizarCarrusel() {
                     if (!pista.clientWidth) return;
 
