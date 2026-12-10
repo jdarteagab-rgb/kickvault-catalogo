@@ -74,7 +74,7 @@ productos = [
         1,
         "Nike Air Force 1 '07",
         "Nike",
-        "$183.000",
+        "$190.000",
         "v1796540926/Air_Force_1_blanca_sobre_cemento_gris_ho4mhh.png",
         descripcion=(
             "Nike Air Force 1 calidad 1.1 importada. El clásico que nunca pasa "
@@ -626,7 +626,7 @@ productos = [
         23,
         "Nike Air Force 1 '07 (Triple Black)",
         "Nike",
-        "$183.000",
+        "$190.000",
         "v1796878851/Zapatilla_en_perfil_sobre_cemento_gris-7_rvo7ho.png",
         incluye=KIT_AF1,
         foto_accesorios=FOTO_KIT_AF1,
