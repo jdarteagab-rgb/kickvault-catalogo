@@ -1,4 +1,4 @@
-// TEMA DE LA PÁGINA
+// Tema claro y oscuro
 const botonTema = document.querySelector(".tema");
 
 function aplicarTema(claro) {
@@ -12,13 +12,11 @@ function aplicarTema(claro) {
     }
 }
 
-// Si el navegador bloquea el almacenamiento, el tema funciona durante la visita.
 let temaGuardado = null;
-
 try {
     temaGuardado = localStorage.getItem("tema");
 } catch {
-    temaGuardado = null;
+    // El usuario puede tener el almacenamiento del navegador desactivado.
 }
 
 aplicarTema(temaGuardado === "light");
@@ -30,13 +28,13 @@ botonTema?.addEventListener("click", () => {
     try {
         localStorage.setItem("tema", claro ? "light" : "dark");
     } catch {
-        // El tema ya está aplicado en esta página.
+        // El cambio visual ya se aplicó a esta página.
     }
 });
 
 
-// ANIMACIÓN AL MOSTRAR PRODUCTOS
-const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+// Animación de entrada
+const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
 
 function animarEntrada(elemento, retraso = 0) {
     if (movimientoReducido.matches || !elemento.animate) return;
@@ -46,11 +44,7 @@ function animarEntrada(elemento, retraso = 0) {
             { opacity: 0.45, transform: "translateY(12px)" },
             { opacity: 1, transform: "translateY(0)" }
         ],
-        {
-            duration: 300,
-            delay: retraso,
-            easing: "ease-out"
-        }
+        { duration: 300, delay: retraso, easing: "ease-out" }
     );
 }
 
@@ -73,14 +67,13 @@ if ("IntersectionObserver" in window && !movimientoReducido.matches) {
 }
 
 
-// BUSCADOR Y FILTROS DE MARCA
+// Buscador y filtros de marca
 const buscador = document.getElementById("buscar");
 
 if (buscador) {
     const tarjetas = [...document.querySelectorAll("#productos .tarjeta")];
     const botonesMarca = document.querySelectorAll(".filtro");
     const resultado = document.getElementById("resultado-busqueda");
-
     let marcaActiva = "";
 
     function normalizar(texto) {
@@ -97,17 +90,14 @@ if (buscador) {
 
         tarjetas.forEach(tarjeta => {
             const marca = tarjeta.dataset.marca;
-            const nombre = tarjeta.dataset.nombre;
-            const contenido = normalizar(`${marca} ${nombre}`);
-
+            const contenido = normalizar(`${marca} ${tarjeta.dataset.nombre}`);
             const coincideMarca = !marcaActiva || marca === marcaActiva;
             const coincideTexto = palabras.every(palabra => contenido.includes(palabra));
-            const mostrar = coincideMarca && coincideTexto;
             const estabaOculta = tarjeta.hidden;
 
-            tarjeta.hidden = !mostrar;
+            tarjeta.hidden = !(coincideMarca && coincideTexto);
 
-            if (mostrar) {
+            if (!tarjeta.hidden) {
                 visibles++;
                 if (estabaOculta) animarEntrada(tarjeta);
             }
@@ -119,7 +109,7 @@ if (buscador) {
             resultado.textContent = "No encontramos pares con esa búsqueda. Prueba otra marca o modelo.";
         } else {
             resultado.textContent = visibles === 1
-                ? "1 modelo disponible en esta búsqueda."
+                ? "1 modelo en esta búsqueda."
                 : `${visibles} modelos en esta búsqueda.`;
         }
     }
@@ -140,7 +130,7 @@ if (buscador) {
 }
 
 
-// SELECCIÓN DE TALLA Y WHATSAPP
+// Selección de talla y consulta por WhatsApp
 const pedido = document.getElementById("pedido");
 
 if (pedido) {
@@ -154,21 +144,19 @@ if (pedido) {
     }
 
     pedido.addEventListener("change", evento => {
-        if (evento.target.name !== "talla") return;
-
-        mostrarTalla(evento.target.value);
-        animarEntrada(estadoTalla);
+        if (evento.target.name === "talla") {
+            mostrarTalla(evento.target.value);
+            animarEntrada(estadoTalla);
+        }
     });
 
-    // Algunos navegadores recuerdan la talla al volver desde otra pestaña.
-    const seleccionPrevia = pedido.querySelector('input[name="talla"]:checked');
-    if (seleccionPrevia) mostrarTalla(seleccionPrevia.value);
+    const tallaPrevia = pedido.querySelector('input[name="talla"]:checked');
+    if (tallaPrevia) mostrarTalla(tallaPrevia.value);
 
     pedido.addEventListener("submit", evento => {
         evento.preventDefault();
 
         const talla = new FormData(pedido).get("talla");
-
         if (!talla) {
             pedido.reportValidity();
             return;
@@ -187,7 +175,6 @@ if (pedido) {
 
         const enlace = new URL("https://wa.me/573145691025");
         enlace.searchParams.set("text", mensaje);
-
         window.open(enlace.href, "_blank", "noopener");
     });
 }
