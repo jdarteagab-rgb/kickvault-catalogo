@@ -1,6 +1,6 @@
 from flask import Flask, jsonify, render_template
 
-from productos import productos
+from productos import TALLAS_36_44, productos
 
 
 app = Flask(__name__)
@@ -22,14 +22,21 @@ def producto(id):
     if par is None:
         return "Producto no encontrado", 404
 
+    # Cuando el inventario está por confirmar, el cliente puede elegir
+    # la talla que quiere consultar por WhatsApp.
+    ficha = par
+    if par["tallas"] is None:
+        ficha = {**par, "tallas": TALLAS_36_44}
+
     relacionados = [
-        otro for otro in productos
+        otro
+        for otro in productos
         if otro["marca"] == par["marca"] and otro["id"] != par["id"]
     ][:4]
 
     return render_template(
         "producto.html",
-        producto=par,
+        producto=ficha,
         relacionados=relacionados,
     )
 
