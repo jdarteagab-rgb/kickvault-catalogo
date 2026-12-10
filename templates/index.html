@@ -3,15 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#21132d">
+    <meta name="theme-color" content="#101010">
     <title>KickVault | Catálogo de zapatillas</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
-        rel="stylesheet"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
@@ -24,6 +22,7 @@
             <a class="logo-enlace" href="{{ url_for('inicio') }}" aria-label="KickVault, inicio">
                 <img class="logo" src="{{ logo }}" alt="KickVault">
             </a>
+
             <button class="tema" type="button" aria-label="Cambiar tema" title="Cambiar tema">
                 ☀
             </button>
@@ -35,14 +34,14 @@
 
         {% if disponibles %}
             {% set destacado = disponibles[0] %}
+
             <section class="portada" aria-labelledby="modelo-destacado">
                 <div class="portada-texto">
                     <span class="marca">{{ destacado.marca }}</span>
                     <h1 id="modelo-destacado">{{ destacado.nombre }}</h1>
                     <p class="precio-portada">{{ destacado.precio }}</p>
 
-                    <a class="boton boton-lima"
-                       href="{{ url_for('producto', id=destacado.id) }}">
+                    <a class="boton boton-lima" href="{{ url_for('producto', id=destacado.id) }}">
                         Elegir mi talla <span aria-hidden="true">↗</span>
                     </a>
                 </div>
@@ -50,8 +49,7 @@
                 <a class="portada-foto"
                    href="{{ url_for('producto', id=destacado.id) }}"
                    aria-label="Ver {{ destacado.nombre }}">
-                    <img src="{{ destacado.imagen }}"
-                         alt="{{ destacado.nombre }}"
+                    <img src="{{ destacado.imagen }}" alt="{{ destacado.nombre }}"
                          fetchpriority="high">
                 </a>
             </section>
@@ -91,10 +89,9 @@
                        data-nombre="{{ par.nombre }}"
                        data-marca="{{ par.marca }}">
                         <div class="tarjeta-foto">
-                            <img src="{{ par.imagen }}"
-                                 alt="{{ par.nombre }}"
-                                 loading="lazy">
-                            {% if not par.tallas %}
+                            <img src="{{ par.imagen }}" alt="{{ par.nombre }}" loading="lazy">
+
+                            {% if par.tallas == [] %}
                                 <span class="etiqueta-agotado">Agotado</span>
                             {% endif %}
                         </div>
