@@ -4,15 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101010">
-
     <title>{{ producto.nombre }} | KickVault</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
-    >
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 
@@ -75,9 +72,7 @@
             border-radius: 12px;
             color: var(--texto);
             background: var(--panel);
-            font: inherit;
             font-weight: 700;
-            cursor: pointer;
         }
 
         .carrusel-controles button[aria-pressed="true"] {
@@ -86,12 +81,23 @@
             background: var(--acento);
         }
 
+        .caracteristicas {
+            margin-bottom: 0;
+            padding-left: 1.2em;
+            color: var(--suave);
+        }
+
+        .caracteristicas li + li {
+            margin-top: .7em;
+        }
+
+        .caracteristicas strong {
+            color: var(--texto);
+        }
+
         @media (prefers-reduced-motion: no-preference) {
             .carrusel-controles button {
-                transition:
-                    background-color .2s ease,
-                    color .2s ease,
-                    transform .2s ease;
+                transition: background-color .2s, color .2s, transform .2s;
             }
 
             .carrusel-controles button:active {
@@ -103,32 +109,6 @@
 
 <body>
     {% set logo = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796448541/DLEx5-Photoroom_gukjv2.png' %}
-
-    {% set foto_accesorios = none %}
-    {% set texto_foto = '' %}
-    {% set accesorios = producto.incluye %}
-    {% set marca = producto.marca | trim | lower %}
-
-    {% if marca == 'adidas' %}
-        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796791184/Caja_Adidas_y_calcetines_blancos_doblados_bbqqbw.png' %}
-        {% set texto_foto = 'Caja Adidas con un par de medias blancas dobladas' %}
-        {% set accesorios = ['Caja de la marca Adidas', 'Un par de medias blancas'] %}
-
-    {% elif marca == 'nike' and 'Caja de accesorios' in (producto.incluye or []) %}
-        {# La Air Force 1 blanca tiene el kit completo en su lista de accesorios. #}
-        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796784112/Estuche_AF1_con_seis_placas_y_llavero_simip3.png' %}
-        {% set texto_foto = 'Estuche de accesorios de las Air Force 1 con seis placas y llavero' %}
-
-    {% elif marca == 'nike' %}
-        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796791605/Caja_Nike_Air_Force_1_y_calcetines_oxunwe.png' %}
-        {% set texto_foto = 'Caja Nike con un par de medias Nike dobladas' %}
-        {% set accesorios = ['Caja de la marca Nike', 'Un par de medias Nike'] %}
-
-    {% elif marca in ['new balance', 'newbalance', 'nb'] %}
-        {% set foto_accesorios = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796792762/Caja_New_Balance_con_calcetines_blancos_gjigy5.png' %}
-        {% set texto_foto = 'Caja gris New Balance con un par de medias NB blancas dobladas' %}
-        {% set accesorios = ['Caja de la marca New Balance', 'Un par de medias New Balance'] %}
-    {% endif %}
 
     <header class="cabecera">
         <div class="contenedor cabecera-interior">
@@ -147,64 +127,43 @@
 
         <section class="ficha" aria-labelledby="nombre-par">
             <div class="galeria">
-                {% if foto_accesorios %}
-                    <section class="carrusel-producto" aria-label="Fotos de las zapatillas y sus accesorios">
-                        <div
-                            id="pista-fotos"
-                            class="carrusel-pista"
-                            role="group"
-                            aria-label="Galería de dos fotos"
-                            tabindex="0"
-                        >
+                {% if producto.foto_accesorios %}
+                    <section class="carrusel-producto" aria-label="Fotos del par y sus accesorios">
+                        <div id="pista-fotos" class="carrusel-pista"
+                             role="group" aria-label="Galería de dos fotos" tabindex="0">
                             <figure class="carrusel-foto">
-                                <img
-                                    src="{{ producto.imagen }}"
-                                    alt="{{ producto.nombre }}"
-                                    fetchpriority="high"
-                                >
+                                <img src="{{ producto.imagen }}"
+                                     alt="{{ producto.nombre }}"
+                                     fetchpriority="high">
                             </figure>
 
                             <figure class="carrusel-foto">
-                                <img src="{{ foto_accesorios }}" alt="{{ texto_foto }}">
+                                <img src="{{ producto.foto_accesorios }}"
+                                     alt="Caja y medias de {{ producto.marca }}">
                             </figure>
                         </div>
 
-                        <div class="carrusel-controles" role="group" aria-label="Elegir foto del producto">
-                            <button
-                                type="button"
-                                data-foto="0"
-                                aria-controls="pista-fotos"
-                                aria-pressed="true"
-                            >
+                        <div class="carrusel-controles" role="group" aria-label="Elegir foto">
+                            <button type="button" data-foto="0"
+                                    aria-controls="pista-fotos" aria-pressed="true">
                                 Zapatilla
                             </button>
-
-                            <button
-                                type="button"
-                                data-foto="1"
-                                aria-controls="pista-fotos"
-                                aria-pressed="false"
-                            >
+                            <button type="button" data-foto="1"
+                                    aria-controls="pista-fotos" aria-pressed="false">
                                 Accesorios
                             </button>
                         </div>
                     </section>
                 {% else %}
                     <div class="foto-principal">
-                        <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}" fetchpriority="high">
+                        <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}"
+                             fetchpriority="high">
                     </div>
                 {% endif %}
 
                 {% if producto.video %}
-                    <video
-                        class="video-par"
-                        controls
-                        muted
-                        playsinline
-                        loop
-                        preload="metadata"
-                        aria-label="Video de {{ producto.nombre }}"
-                    >
+                    <video class="video-par" controls muted playsinline loop preload="metadata"
+                           aria-label="Video de {{ producto.nombre }}">
                         <source src="{{ producto.video }}">
                     </video>
                 {% endif %}
@@ -216,7 +175,9 @@
                 <p class="precio-ficha">{{ producto.precio }}</p>
 
                 {% if producto.tallas %}
-                    <form id="pedido" data-nombre="{{ producto.nombre }}" data-precio="{{ producto.precio }}">
+                    <form id="pedido"
+                          data-nombre="{{ producto.nombre }}"
+                          data-precio="{{ producto.precio }}">
                         <fieldset>
                             <legend>Elige tu talla <small>EU</small></legend>
 
@@ -239,32 +200,54 @@
                             <span aria-hidden="true">↗</span>
                         </button>
                     </form>
+
+                {% elif producto.tallas is none %}
+                    {% set mensaje = '¡Hola, KickVault! Vi ' ~ producto.nombre ~ ' a ' ~ producto.precio ~ '. ¿Qué tallas tienen disponibles?' %}
+
+                    <a class="boton boton-lima boton-pedido"
+                       href="https://wa.me/573145691025?{{ {'text': mensaje} | urlencode }}"
+                       target="_blank" rel="noopener">
+                        Consultar tallas por WhatsApp ↗
+                    </a>
+
                 {% else %}
                     <p class="agotado">Este par está agotado por el momento.</p>
                 {% endif %}
 
-                {% if accesorios %}
-                    <details class="acordeon kit" open>
-                        <summary>
-                            <span>¿Qué viene con el par?</span>
-                            <span class="icono-mas" aria-hidden="true">+</span>
-                        </summary>
+                <details class="acordeon kit" open>
+                    <summary>
+                        <span>¿Qué viene con el par?</span>
+                        <span class="icono-mas" aria-hidden="true">+</span>
+                    </summary>
 
-                        <ul class="lista-kit">
-                            {% for accesorio in accesorios %}
-                                <li>{{ accesorio }}</li>
-                            {% endfor %}
-                        </ul>
-                    </details>
-                {% endif %}
+                    <ul class="lista-kit">
+                        {% for accesorio in producto.incluye %}
+                            <li>{{ accesorio }}</li>
+                        {% endfor %}
+                    </ul>
+                </details>
 
-                {% if producto.descripcion %}
+                {% if producto.descripcion or producto.caracteristicas %}
                     <details class="acordeon">
                         <summary>
                             <span>Detalles del modelo</span>
                             <span class="icono-mas" aria-hidden="true">+</span>
                         </summary>
-                        <p class="descripcion">{{ producto.descripcion }}</p>
+
+                        {% if producto.descripcion %}
+                            <p class="descripcion">{{ producto.descripcion }}</p>
+                        {% endif %}
+
+                        {% if producto.caracteristicas %}
+                            <ul class="caracteristicas">
+                                {% for dato in producto.caracteristicas %}
+                                    <li>
+                                        <strong>{{ dato.titulo }}:</strong>
+                                        {{ dato.detalle }}
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        {% endif %}
                     </details>
                 {% endif %}
             </div>
@@ -284,7 +267,6 @@
                             <div class="tarjeta-info">
                                 <span class="marca">{{ par.marca }}</span>
                                 <h3>{{ par.nombre }}</h3>
-
                                 <div class="tarjeta-pie">
                                     <strong>{{ par.precio }}</strong>
                                     <span class="flecha" aria-hidden="true">↗</span>
@@ -297,13 +279,13 @@
         {% endif %}
     </main>
 
-    {% if foto_accesorios %}
+    {% if producto.foto_accesorios %}
         <script>
             (() => {
                 const pista = document.getElementById("pista-fotos");
                 const fotos = [...pista.querySelectorAll(".carrusel-foto")];
                 const botones = document.querySelectorAll(".carrusel-controles button");
-                const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+                const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
 
                 function actualizarCarrusel() {
                     if (!pista.clientWidth) return;
@@ -324,10 +306,8 @@
 
                 botones.forEach(boton => {
                     boton.addEventListener("click", () => {
-                        const indice = Number(boton.dataset.foto);
-
                         pista.scrollTo({
-                            left: indice * pista.clientWidth,
+                            left: Number(boton.dataset.foto) * pista.clientWidth,
                             behavior: movimientoReducido.matches ? "auto" : "smooth"
                         });
                     });
