@@ -1,6 +1,4 @@
-/* ==================================================
-   KICKVAULT · ESTILO GENERAL
-   ================================================== */
+/* COLORES Y TIPOGRAFÍA */
 
 *,
 *::before,
@@ -14,7 +12,6 @@
 
 body {
     color-scheme: dark;
-
     --fondo: #101010;
     --panel: #191919;
     --panel-alto: #252525;
@@ -25,23 +22,17 @@ body {
     --sobre-acento: #121212;
     --resplandor: #303030;
     --sombra: rgb(0 0 0 / 50%);
-
     margin: 0;
     min-height: 100vh;
     color: var(--texto);
     background:
-        radial-gradient(
-            ellipse at 8% 8%,
-            var(--resplandor),
-            transparent 39rem
-        ),
+        radial-gradient(ellipse at 8% 8%, var(--resplandor), transparent 39rem),
         var(--fondo);
     font: 500 18px/1.55 "DM Sans", Arial, sans-serif;
 }
 
 body.tema-claro {
     color-scheme: light;
-
     --fondo: #f5f5f5;
     --panel: #ffffff;
     --panel-alto: #ececec;
@@ -54,13 +45,11 @@ body.tema-claro {
     --sombra: rgb(0 0 0 / 13%);
 }
 
-button,
-input {
+button, input {
     font: inherit;
 }
 
-button,
-summary {
+button, summary {
     cursor: pointer;
 }
 
@@ -76,19 +65,12 @@ input:focus-visible {
     outline-offset: 4px;
 }
 
-h1,
-h2,
-h3,
-legend,
-summary {
+h1, h2, h3, legend, summary {
     font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
     line-height: 1.03;
 }
 
-h1,
-h2,
-h3,
-p {
+h1, h2, h3, p {
     margin-top: 0;
 }
 
@@ -101,21 +83,15 @@ main {
     padding-bottom: 100px;
 }
 
-/* ==================================================
-   CABECERA Y LOGO
-   ================================================== */
+
+/* CABECERA Y LOGO */
 
 .cabecera {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-    border-bottom: 1px solid #aaaaaa;
-    background: linear-gradient(
-        110deg,
-        #bbbbbb,
-        #f7f7f7 47%,
-        #c8c8c8
-    );
+    border-bottom: 1px solid #aaa;
+    background: linear-gradient(110deg, #bbb, #f7f7f7 47%, #c8c8c8);
 }
 
 .cabecera::before {
@@ -139,7 +115,6 @@ main {
     place-items: center;
     width: 100%;
     max-width: 1440px;
-    margin-inline: auto;
     padding: 20px 76px;
 }
 
@@ -156,10 +131,7 @@ main {
     width: 100%;
     height: auto;
     max-height: 320px;
-    margin: 0;
-    padding: 0;
     object-fit: contain;
-    object-position: center;
     filter: drop-shadow(0 6px 1px rgb(255 255 255 / 28%));
 }
 
@@ -173,9 +145,9 @@ main {
     width: 46px;
     height: 46px;
     padding: 0;
-    border: 1px solid #777777;
+    border: 1px solid #777;
     border-radius: 50%;
-    color: #222222;
+    color: #222;
     background: rgb(255 255 255 / 85%);
     font-size: 1.35rem;
     line-height: 1;
@@ -186,9 +158,8 @@ main {
     outline-color: #151515;
 }
 
-/* ==================================================
-   PORTADA Y PAR DESTACADO
-   ================================================== */
+
+/* PORTADA */
 
 .portada {
     display: grid;
@@ -197,11 +168,7 @@ main {
     overflow: hidden;
     border: 1px solid var(--linea);
     border-radius: 30px;
-    background: linear-gradient(
-        135deg,
-        var(--panel-alto),
-        var(--panel)
-    );
+    background: linear-gradient(135deg, var(--panel-alto), var(--panel));
     box-shadow: 0 18px 55px var(--sombra);
 }
 
@@ -228,14 +195,12 @@ main {
     letter-spacing: -.03em;
 }
 
-.precio-portada,
-.precio-ficha {
+.precio-portada, .precio-ficha {
     margin-bottom: 24px;
     font-size: clamp(1.45rem, 2.4vw, 2rem);
     font-weight: 700;
 }
 
-/* La columna crece con el texto y la foto cubre toda su altura. */
 .portada-foto {
     position: relative;
     display: block;
@@ -252,14 +217,12 @@ main {
     display: block;
     width: 100%;
     height: 100%;
-    max-height: none;
     object-fit: cover;
     object-position: center;
 }
 
-/* ==================================================
-   BOTONES
-   ================================================== */
+
+/* BOTONES Y FILTROS */
 
 .boton {
     position: relative;
@@ -290,22 +253,14 @@ main {
     inset: 0;
     pointer-events: none;
     background: linear-gradient(
-        105deg,
-        transparent 25%,
-        rgb(128 128 128 / 28%),
-        transparent 75%
+        105deg, transparent 25%, rgb(128 128 128 / 28%), transparent 75%
     );
     transform: translateX(-125%);
 }
 
-.boton:active,
-.filtro:active {
+.boton:active, .filtro:active {
     transform: scale(.96);
 }
-
-/* ==================================================
-   CATÁLOGO, BUSCADOR Y FILTROS
-   ================================================== */
 
 .catalogo {
     margin-top: clamp(36px, 6vw, 72px);
@@ -364,8 +319,7 @@ main {
     color: var(--suave);
 }
 
-.filtros,
-.tallas {
+.filtros, .tallas {
     display: flex;
     flex-wrap: wrap;
     gap: 9px;
@@ -399,16 +353,12 @@ main {
     display: none;
 }
 
-/* ==================================================
-   TARJETAS DEL CATÁLOGO
-   ================================================== */
+
+/* TARJETAS */
 
 .rejilla {
     display: grid;
-    grid-template-columns: repeat(
-        auto-fill,
-        minmax(min(245px, 100%), 1fr)
-    );
+    grid-template-columns: repeat(auto-fill, minmax(min(245px, 100%), 1fr));
     gap: 20px;
 }
 
@@ -444,7 +394,7 @@ main {
     left: 12px;
     padding: 4px 11px;
     border-radius: 999px;
-    color: #ffffff;
+    color: #fff;
     background: #282828;
     font-size: .85rem;
 }
@@ -499,9 +449,8 @@ main {
     text-decoration: none;
 }
 
-/* ==================================================
-   FICHA DEL PRODUCTO Y FOTOS DEL CARRUSEL
-   ================================================== */
+
+/* FICHA, TALLAS Y KIT */
 
 .volver {
     display: inline-block;
@@ -521,31 +470,21 @@ main {
     min-width: 0;
 }
 
-.foto-principal,
-.video-par {
+.foto-principal, .video-par {
     overflow: hidden;
     border: 1px solid var(--linea);
     border-radius: 25px;
     background: var(--panel);
 }
 
-/* El ancho de la ficha determina la altura de la foto.
-   También se aplica al carrusel de las Air Force 1. */
 .ficha .foto-principal img,
-.ficha .af1-carrusel .af1-foto img {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: none;
-}
-
-.ficha .af1-pista {
-    align-items: flex-start;
-}
-
 .video-par {
     display: block;
     width: 100%;
+    height: auto;
+}
+
+.video-par {
     margin-top: 16px;
 }
 
@@ -554,11 +493,7 @@ main {
     padding: clamp(21px, 3.5vw, 42px);
     border: 1px solid var(--linea);
     border-radius: 25px;
-    background: linear-gradient(
-        150deg,
-        var(--panel-alto),
-        var(--panel) 60%
-    );
+    background: linear-gradient(150deg, var(--panel-alto), var(--panel) 60%);
 }
 
 .panel h1 {
@@ -567,10 +502,6 @@ main {
     line-height: .96;
     letter-spacing: -.025em;
 }
-
-/* ==================================================
-   SELECTOR DE TALLAS
-   ================================================== */
 
 fieldset {
     min-width: 0;
@@ -625,9 +556,7 @@ legend small {
     border-color: var(--acento);
     color: var(--sobre-acento);
     background: var(--acento);
-    box-shadow:
-        0 0 0 2px var(--panel),
-        0 0 0 3px var(--acento);
+    box-shadow: 0 0 0 2px var(--panel), 0 0 0 3px var(--acento);
 }
 
 .talla input:focus-visible + span {
@@ -655,10 +584,6 @@ legend small {
     color: var(--suave);
     font-weight: 700;
 }
-
-/* ==================================================
-   KIT Y DESCRIPCIÓN DESPLEGABLES
-   ================================================== */
 
 .acordeon {
     margin-top: 20px;
@@ -721,9 +646,8 @@ legend small {
     color: var(--suave);
 }
 
-/* ==================================================
-   ANIMACIONES
-   ================================================== */
+
+/* ANIMACIONES */
 
 @keyframes entrar {
     from {
@@ -737,21 +661,13 @@ legend small {
 }
 
 @keyframes elegir {
-    0% {
-        transform: scale(.88);
-    }
-    65% {
-        transform: scale(1.09);
-    }
-    100% {
-        transform: scale(1);
-    }
+    0% { transform: scale(.88); }
+    65% { transform: scale(1.09); }
+    100% { transform: scale(1); }
 }
 
 @keyframes brillo {
-    to {
-        transform: translateX(125%);
-    }
+    to { transform: translateX(125%); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -759,31 +675,16 @@ legend small {
         animation: entrar .55s ease-out both;
     }
 
-    .portada-texto,
-    .panel {
+    .portada-texto, .panel {
         animation: entrar .48s ease-out both;
     }
 
-    .boton,
-    .filtro,
-    .tema,
-    .contacto,
-    .flecha,
-    .icono-mas,
-    .talla span {
-        transition:
-            transform .2s ease,
-            background-color .2s ease,
-            box-shadow .2s ease;
+    .boton, .filtro, .tema, .contacto, .flecha, .icono-mas, .talla span {
+        transition: transform .2s, background-color .2s, box-shadow .2s;
     }
 
-    .tarjeta,
-    .tarjeta img,
-    .portada-foto img {
-        transition:
-            transform .35s ease,
-            box-shadow .35s ease,
-            border-color .25s ease;
+    .tarjeta, .tarjeta img, .portada-foto img {
+        transition: transform .35s, box-shadow .35s, border-color .25s;
     }
 
     .talla input:checked + span {
@@ -795,21 +696,9 @@ legend small {
         animation: entrar .28s ease-out both;
     }
 
-    .lista-kit li:nth-child(2) {
-        animation-delay: .035s;
-    }
-
-    .lista-kit li:nth-child(3) {
-        animation-delay: .07s;
-    }
-
-    .lista-kit li:nth-child(4) {
-        animation-delay: .105s;
-    }
-
-    .lista-kit li:nth-child(n+5) {
-        animation-delay: .14s;
-    }
+    .lista-kit li:nth-child(2) { animation-delay: .035s; }
+    .lista-kit li:nth-child(3) { animation-delay: .07s; }
+    .lista-kit li:nth-child(4) { animation-delay: .105s; }
 
     .boton:focus-visible::before {
         animation: brillo .55s ease;
@@ -823,8 +712,7 @@ legend small {
         box-shadow: 0 16px 38px var(--sombra);
     }
 
-    .tarjeta:hover img,
-    .portada-foto:hover img {
+    .tarjeta:hover img, .portada-foto:hover img {
         transform: scale(1.055);
     }
 
@@ -832,10 +720,7 @@ legend small {
         transform: rotate(8deg) scale(1.1);
     }
 
-    .boton:hover,
-    .contacto:hover,
-    .filtro:hover,
-    .talla:hover span {
+    .boton:hover, .contacto:hover, .filtro:hover, .talla:hover span {
         transform: translateY(-3px);
     }
 
@@ -848,9 +733,8 @@ legend small {
     }
 }
 
-/* ==================================================
-   CELULARES Y TABLETS
-   ================================================== */
+
+/* CELULARES Y TABLETS */
 
 @media (max-width: 760px) {
     .contenedor {
@@ -878,8 +762,7 @@ legend small {
         height: 40px;
     }
 
-    .portada,
-    .ficha {
+    .portada, .ficha {
         grid-template-columns: minmax(0, 1fr);
     }
 
@@ -888,7 +771,6 @@ legend small {
         border-radius: 23px;
     }
 
-    /* En celular la foto queda debajo del texto y ocupa todo el ancho. */
     .portada-foto {
         min-height: 0;
         aspect-ratio: 4 / 3;
