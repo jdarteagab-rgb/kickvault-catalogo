@@ -1,50 +1,53 @@
-from pathlib import Path
-from flask import Flask, render_template, jsonify
+from flask import Flask, jsonify, render_template
+
 from productos import productos
+
 
 app = Flask(__name__)
 
+
+def buscar_producto(id):
+    return next((par for par in productos if par["id"] == id), None)
+
+
 @app.route("/")
 def inicio():
-    tiene_logo = (Path(app.static_folder) / "img" / "logo.png").is_file()
-    return render_template("index.html", productos=productos, tiene_logo=tiene_logo)
+    return render_template("index.html", productos=productos)
+
 
 @app.route("/producto/<int:id>")
 def producto(id):
-    producto_encontrado = next(
-        (p for p in productos if p["id"] == id),
-        None
-    )
-    
-    if producto_encontrado is None:
+    par = buscar_producto(id)
+
+    if par is None:
         return "Producto no encontrado", 404
-    
+
     relacionados = [
-        p for p in productos
-        if p["marca"] == producto_encontrado["marca"] and p["id"] != producto_encontrado["id"]
+        otro for otro in productos
+        if otro["marca"] == par["marca"] and otro["id"] != par["id"]
     ][:4]
-    
+
     return render_template(
         "producto.html",
-        producto=producto_encontrado,
-        relacionados=relacionados
+        producto=par,
+        relacionados=relacionados,
     )
+
 
 @app.route("/api/productos")
 def api_productos():
     return jsonify(productos)
 
+
 @app.route("/api/productos/<int:id>")
 def api_producto(id):
-    producto_encontrado = next(
-        (p for p in productos if p["id"] == id),
-        None
-    )
-    
-    if producto_encontrado is None:
+    par = buscar_producto(id)
+
+    if par is None:
         return jsonify({"error": "Producto no encontrado"}), 404
-    
-    return jsonify(producto_encontrado)
+
+    return jsonify(par)
+
 
 if __name__ == "__main__":
     app.run(debug=True)
