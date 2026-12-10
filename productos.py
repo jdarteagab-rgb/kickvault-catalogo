@@ -45,7 +45,7 @@ def crear_producto(
     incluye=None,
     foto_accesorios=None,
 ):
-    # Con tallas=None, app.py permite elegir la talla EU para consultar por WhatsApp.
+    # Con tallas=None, app.py permite elegir una talla EU para consultar.
     # Una lista vacía indica que el modelo está agotado.
     if incluye is None:
         incluye = [f"Caja {marca}", f"Un par de medias {marca}"]
@@ -69,16 +69,17 @@ def crear_producto(
 
 
 productos = [
-    # 1. Air Force 1 blanca clásica
+    # 01. Air Force 1 blanca clásica
     crear_producto(
         1,
         "Nike Air Force 1 '07",
         "Nike",
-        "$200.000",
+        "$183.000",
         "v1796540926/Air_Force_1_blanca_sobre_cemento_gris_ho4mhh.png",
         descripcion=(
-            "Nike Air Force 1 calidad 1.1 importada. El clásico que nunca pasa de moda, "
-            "disponible desde la talla 36 hasta la 44 europea. Suela gruesa y acabados de alta calidad."
+            "Nike Air Force 1 calidad 1.1 importada. El clásico que nunca pasa "
+            "de moda, disponible desde la talla 36 hasta la 44 europea. "
+            "Suela gruesa y acabados de alta calidad."
         ),
         tallas=TALLAS_36_44,
         incluye=KIT_AF1,
@@ -102,16 +103,16 @@ productos = [
         ],
     ),
 
-    # 2. Campus beige y negro
+    # 02. Campus beige y negro
     crear_producto(
         2,
         "Adidas Campus 00 Beige-Negro",
         "Adidas",
-        "$240.000",
+        "$230.000",
         "v1796540557/Zapatilla_en_perfil_sobre_cemento_gris-3_hcqgaw.png",
         descripcion=(
-            "Adidas Campus 00 en colorway beige y negro. Estilo retro de los 80s con "
-            "materiales premium y suela de goma vulcanizada. Perfectas para el día a día."
+            "Adidas Campus 00 en colorway beige y negro. Estilo retro de los 80s "
+            "con materiales premium y suela de goma vulcanizada. Perfectas para el día a día."
         ),
         tallas=TALLAS_36_44,
         caracteristicas=[
@@ -130,12 +131,12 @@ productos = [
         ],
     ),
 
-    # 3. Campus beige y verde
+    # 03. Campus beige y verde
     crear_producto(
         3,
         "Adidas Campus 00 Beige-Verde",
         "Adidas",
-        "$240.000",
+        "$230.000",
         "v1796540557/Zapatilla_KickVault_sobre_cemento_gris-1_ibekee.png",
         descripcion=(
             "Adidas Campus 00 en colorway beige y verde. Un toque de color a tu outfit "
@@ -158,12 +159,12 @@ productos = [
         ],
     ),
 
-    # 4. Campus beige y blanco
+    # 04. Campus beige y blanco
     crear_producto(
         4,
         "Adidas Campus 00 Beige-Blanco",
         "Adidas",
-        "$240.000",
+        "$230.000",
         "v1796540320/Zapatilla_centrada_sobre_suelo_de_cemento_bj1djf.png",
         descripcion=(
             "Adidas Campus 00 en colorway beige y blanco. La combinación perfecta "
@@ -186,12 +187,12 @@ productos = [
         ],
     ),
 
-    # 5. Adidas Centennial
+    # 05. Adidas Centennial
     crear_producto(
         5,
         "Adidas Centennial 8 Low Blanco-Gris",
         "Adidas",
-        "$245.000",
+        "$250.000",
         "v1796540557/Zapatilla_de_perfil_sobre_cemento_gris-2_nlfuie.png",
         descripcion=(
             "Adidas Centennial 8 Low en blanco y gris. Inspiradas en las canchas "
@@ -214,12 +215,12 @@ productos = [
         ],
     ),
 
-    # 6. New Balance 550
+    # 06. New Balance 550
     crear_producto(
         6,
         "New Balance 550 Blanco-Negro",
         "New Balance",
-        "$240.000",
+        "$230.000",
         "v1796540557/Zapatilla_KickVault_sobre_cemento_gris-4_z1yikz.png",
         descripcion=(
             "New Balance 550 en blanco y negro. Un clásico del baloncesto que regresó "
@@ -242,12 +243,12 @@ productos = [
         ],
     ),
 
-    # 7. Air Force 1 Akira
+    # 07. Air Force 1 Akira
     crear_producto(
         7,
         'Air Force 1 Low "Akira" Grey/Green',
         "Nike",
-        "$250.000",
+        "$240.000",
         "v1796541506/Zapatilla_gris_verdosa_con_borde_plateado_wtrk7x.png",
         descripcion="Air Force 1 Low en tonos gris y verde, con un borde plateado que resalta el perfil del par.",
         tallas=TALLAS_36_44,
@@ -267,7 +268,7 @@ productos = [
         ],
     ),
 
-    # 8. Air Force 1 Stüssy Supreme
+    # 08. Air Force 1 Stüssy Supreme
     crear_producto(
         8,
         "Nike Air Force 1 Low x Stüssy Supreme – Gris",
@@ -292,12 +293,12 @@ productos = [
         ],
     ),
 
-    # 9. Chrome Hearts negro, gris y verde
+    # 09. Chrome Hearts negra con cruces verdes
     crear_producto(
         9,
         "Nike Air Force 1 Low x Chrome Hearts – Negro/Gris/Verde",
         "Nike",
-        "$250.000",
+        "$260.000",
         "v1796541503/Zapatilla_negra_gris_con_cruces_verdes_wavzjs.png",
         descripcion="Base negra y gris con cruces verdes que resaltan en los laterales del par.",
         tallas=TALLAS_36_44,
@@ -372,7 +373,7 @@ productos = [
         12,
         "New Balance 1906A (Black / Dragon Berry)",
         "New Balance",
-        "$270.000",
+        "$260.000",
         "v1796878853/Zapatilla_en_perfil_sobre_cemento_gris-13_cz8ynr.png",
         caracteristicas=[
             (
@@ -395,7 +396,7 @@ productos = [
         13,
         "Nike Initiator (Anthracite / Smoke Grey)",
         "Nike",
-        "$260.000",
+        "$240.000",
         "v1796878853/Zapatilla_en_perfil_sobre_fondo_gris-6_grmkv9.png",
         caracteristicas=[
             (
@@ -418,7 +419,7 @@ productos = [
         14,
         "Nike Initiator (Metallic Silver / Red)",
         "Nike",
-        "$260.000",
+        "$240.000",
         "v1796878852/Zapatilla_lateral_sobre_cemento_gris-10_llmwqh.png",
         caracteristicas=[
             (
@@ -441,7 +442,7 @@ productos = [
         15,
         "New Balance 1906A (Tech Explosion / White Silver Green)",
         "New Balance",
-        "$270.000",
+        "$260.000",
         "v1796878851/Zapatilla_de_perfil_sobre_cemento_gris-12_c9nh2b.png",
         caracteristicas=[
             (
@@ -464,7 +465,7 @@ productos = [
         16,
         "Nike Air Force 1 Low x The North Face (Cream / Charcoal Grey)",
         "Nike",
-        "$260.000",
+        "$250.000",
         "v1796878853/Zapatilla_lateral_sobre_cemento_gris-3_ve788h.png",
         caracteristicas=[
             (
@@ -487,7 +488,7 @@ productos = [
         17,
         "New Balance 1906A (Thunder Brown / Slate Grey)",
         "New Balance",
-        "$270.000",
+        "$260.000",
         "v1796878853/Zapatilla_en_perfil_sobre_fondo_gris-4_x0o9cs.png",
         caracteristicas=[
             (
@@ -505,12 +506,12 @@ productos = [
         ],
     ),
 
-    # 18. Air Force 1 CPFM blancas
+    # 18. Air Force 1 CPFM blanca
     crear_producto(
         18,
         "Nike Air Force 1 Low x Cactus Plant Flea Market (CPFM) (Triple White)",
         "Nike",
-        "$260.000",
+        "$250.000",
         "v1796878851/Zapatilla_lateral_sobre_fondo_gris_mate-8_wro1xv.png",
         caracteristicas=[
             (
@@ -528,12 +529,12 @@ productos = [
         ],
     ),
 
-    # 19. Air Force 1 CPFM negras con blanco
+    # 19. Air Force 1 CPFM negra con blanco
     crear_producto(
         19,
         "Nike Air Force 1 Low x Cactus Plant Flea Market (CPFM) (Black / White)",
         "Nike",
-        "$260.000",
+        "$250.000",
         "v1796878851/Zapatilla_deportiva_lateral_sobre_cemento_gris-11_n7mjgr.png",
         caracteristicas=[
             (
@@ -551,7 +552,7 @@ productos = [
         ],
     ),
 
-    # 20. Air Force 1 vinotinto
+    # 20. Air Force 1 Burgundy Crush
     crear_producto(
         20,
         "Nike Air Force 1 '07 (Burgundy Crush)",
@@ -579,7 +580,7 @@ productos = [
         21,
         "Nike Air Force 1 Foamposite Pro Cup (Triple Black)",
         "Nike",
-        "$260.000",
+        "$250.000",
         "v1796878852/Zapatilla_en_perfil_sobre_cemento_gris-5_jaxtvj.png",
         caracteristicas=[
             (
@@ -602,7 +603,7 @@ productos = [
         22,
         "Nike Air Force 1 '07 (Light Bone Suede / Glossy Swoosh)",
         "Nike",
-        "$260.000",
+        "$250.000",
         "v1796878853/Zapatilla_lateral_sobre_cemento_gris-1_qvvsmx.png",
         caracteristicas=[
             (
@@ -625,7 +626,7 @@ productos = [
         23,
         "Nike Air Force 1 '07 (Triple Black)",
         "Nike",
-        "$260.000",
+        "$183.000",
         "v1796878851/Zapatilla_en_perfil_sobre_cemento_gris-7_rvo7ho.png",
         incluye=KIT_AF1,
         foto_accesorios=FOTO_KIT_AF1,
@@ -645,12 +646,12 @@ productos = [
         ],
     ),
 
-    # 24. NOCTA x Chrome Hearts blancas
+    # 24. NOCTA x Chrome Hearts blanca con herrajes plateados
     crear_producto(
         24,
         "Nike Air Force 1 Low x NOCTA x Chrome Hearts (Triple White)",
         "Nike",
-        "$300.000",
+        "$290.000",
         "v1796888971/Nike_AF1_blanca_en_vista_lateral_cixgn4.png",
         caracteristicas=[
             (
@@ -677,7 +678,7 @@ productos = [
         25,
         "Air Jordan 3 Retro (Cardinal Red)",
         "Jordan",
-        "$260.000",
+        "$270.000",
         "v1796888977/Jordan_3_blanco-rojo_con_estampado_elefante-3_hduc7p.png",
         caracteristicas=[
             (
@@ -703,7 +704,7 @@ productos = [
         26,
         "Adidas Yeezy Boost 700 V2 (Inertia)",
         "Adidas",
-        "$260.000",
+        "$250.000",
         "v1796888976/Yeezy_700_V2_Inertia_gris_y_coral-4_aa2cui.png",
         caracteristicas=[
             (
@@ -729,7 +730,7 @@ productos = [
         27,
         "Adidas Samba OG (Core Black / White / Gum)",
         "Adidas",
-        "$260.000",
+        "$240.000",
         "v1796888974/Samba_negra_con_rayas_blancas_suela_gum-6_yfvoxh.png",
         caracteristicas=[
             (
@@ -755,7 +756,7 @@ productos = [
         28,
         "Adidas Handball Spezial (Collegiate Navy / Clear Sky / Gum)",
         "Adidas",
-        "$260.000",
+        "$240.000",
         "v1796888978/Zapatilla_Spezial_azul_marino_con_franjas_celestes-2_genbw4.png",
         caracteristicas=[
             (
@@ -781,7 +782,7 @@ productos = [
         29,
         "Air Jordan 1 Retro High OG (Chicago / Lost & Found)",
         "Jordan",
-        "$260.000",
+        "$230.000",
         "v1796888974/Zapatilla_Jordan_1_roja_blanca_y_negra-8_tezpd3.png",
         incluye=[
             "Caja Jordan",
@@ -812,7 +813,7 @@ productos = [
         30,
         "New Balance 530 (White / Silver Navy)",
         "New Balance",
-        "$260.000",
+        "$220.000",
         "v1796888972/New_Balance_530_en_blanco_y_marino-10_c2bdr8.png",
         caracteristicas=[
             (
@@ -838,7 +839,7 @@ productos = [
         31,
         "ASICS Gel-NYC (Clay Grey / Black)",
         "ASICS",
-        "$280.000",
+        "$290.000",
         "v1796888975/ASICS_GEL-NYC_Clay_Grey_en_perfil_lateral-5_cgieop.png",
         caracteristicas=[
             (
@@ -864,7 +865,7 @@ productos = [
         32,
         "Nike SB Dunk Low x Tightbooth (Black / White)",
         "Nike",
-        "$260.000",
+        "$250.000",
         "v1796888980/Zapatilla_negra_sobre_cemento_gris_hs5gwe.png",
         caracteristicas=[
             (
@@ -916,7 +917,7 @@ productos = [
         34,
         "Air Jordan 1 Low OG x Travis Scott (Black Phantom)",
         "Jordan",
-        "$260.000",
+        "$250.000",
         "v1796888973/Zapatilla_negra_con_swoosh_invertido-9_cnukls.png",
         caracteristicas=[
             (
