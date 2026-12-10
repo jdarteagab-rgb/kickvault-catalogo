@@ -380,7 +380,7 @@ productos = [
         23,
         "Nike Air Force 1 '07 (Triple Black)",
         "Nike",
-        "$260.000",
+        "$200.000",
         "v1796878851/Zapatilla_en_perfil_sobre_cemento_gris-7_rvo7ho.png",
         caracteristicas=[
             (
