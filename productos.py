@@ -29,7 +29,6 @@ KIT_AF1 = (
     "Pines para la punta de los cordones",
     "Hebillas AF1 de diferentes colores",
     "Un par de cordones extra",
-    "Protector antiarrugas",
 )
 
 
