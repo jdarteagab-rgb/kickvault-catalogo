@@ -1190,4 +1190,578 @@ productos = [
             ),
         ],
     ),
+
+    crear_producto(
+        48,
+        "Timberland 6-Inch Premium Waterproof Boot (Wheat / Classic Tan)",
+        "Timberland",
+        "$270.000",
+        "v1796960925/Zapatilla_deportiva_en_perfil_lateral-7_n3njso.png",
+        incluye=["Caja Timberland", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Nobuk miel aterciopelado con costuras cuádruples blancas."),
+            ("Detalles del par", "Cuello café acolchado, ojales dorados y árbol grabado en el talón."),
+            ("Suela y pisada", "Suela gruesa de caucho miel con tacos profundos."),
+        ],
+    ),
+
+    crear_producto(
+        49,
+        "Air Jordan 3 Retro (White / Cobalt Bliss / Pink Glow)",
+        "Jordan",
+        "$250.000",
+        "v1796960925/Zapatilla_de_perfil_sobre_suelo_gris-5_lsdlkn.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco con Elephant Print celeste en puntera y talón."),
+            ("Detalles del par", "Jumpman y ojales rosa intenso con forro azul cielo."),
+            ("Suela y pisada", "Entresuela blanca y azul, cámara de aire visible y base celeste."),
+        ],
+    ),
+
+    crear_producto(
+        50,
+        "Air Jordan 3 Retro x Travis Scott (Sail / Ivory)",
+        "Jordan",
+        "$250.000",
+        "v1796960926/Zapatilla_de_perfil_sobre_suelo_gris-1_ac06q1.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero marfil liso y perforado con Elephant Print gris claro."),
+            ("Detalles del par", "Swoosh invertido crema y reverso café de la lengüeta con detalles dorados."),
+            ("Suela y pisada", "Cámara de aire visible y suela crema de aspecto envejecido."),
+        ],
+    ),
+
+    crear_producto(
+        51,
+        "Nike SB Dunk Low Pro (Baroque Brown / Adobe / Midnight Navy)",
+        "Nike",
+        "$250.000",
+        "v1796960925/Zapatilla_deportiva_en_perfil_lateral-8_ryeijj.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Base azul medianoche con capas de gamuza café."),
+            ("Detalles del par", "Swoosh y cordones salmón a juego con la costura de la entresuela."),
+            ("Suela y pisada", "Plantilla Zoom Air, entresuela beige y base café oscuro."),
+        ],
+    ),
+
+    crear_producto(
+        52,
+        "Air Jordan 1 Low (White / Wolf Grey)",
+        "Jordan",
+        "$240.000",
+        "v1796960925/Zapatilla_de_cat%C3%A1logo_en_perfil_lateral-3_w8dsws.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco con paneles y Swoosh gris lobo."),
+            ("Detalles del par", "Wings bordado en el talón y Jumpman en la lengüeta blanca."),
+            ("Suela y pisada", "Entresuela blanca con Air encapsulado y suela azul hielo traslúcida."),
+        ],
+    ),
+
+    crear_producto(
+        53,
+        "Nike Dunk Low (World Indigo / Mini Swoosh)",
+        "Nike",
+        "$240.000",
+        "v1796960923/Zapatilla_deportiva_en_perfil_lateral-12_yqvi1t.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco con paneles en gamuza azul índigo."),
+            ("Detalles del par", "Mini Swoosh plateado en relieve junto al talón y cuello bajo acolchado."),
+            ("Suela y pisada", "Entresuela blanca sobre una base índigo a juego."),
+        ],
+    ),
+
+    crear_producto(
+        54,
+        "Nike Mind 001 (Light Smoke Grey / Photon Dust / Hyper Crimson)",
+        "Nike",
+        "$220.000",
+        "v1796960923/Mule_Nike_Mind_001_gris_perla-3_z1yiwi.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Mule de espuma gris perla con bordes ondulados."),
+            ("Detalles del par", "Empeine perforado, mini Swoosh cromado y placa en el talón."),
+            ("Suela y pisada", "22 nodos bajo el pie y acentos rojo naranja en la base."),
+        ],
+    ),
+
+    crear_producto(
+        55,
+        "Nike Mind 001 (Black / Anthracite / Hyper Crimson)",
+        "Nike",
+        "$220.000",
+        "v1796960924/Nike_Mind_001_negro_mate_de_perfil-1_trctfu.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Mule de espuma moldeada en negro mate y antracita."),
+            ("Detalles del par", "Empeine perforado y mini Swoosh cromado sobre el lateral oscuro."),
+            ("Suela y pisada", "22 nodos con contraste naranja intenso bajo la planta."),
+        ],
+    ),
+
+    crear_producto(
+        56,
+        "Nike Mind 001 (Solar Red / Hyper Crimson)",
+        "Nike",
+        "$220.000",
+        "v1796960925/Nike_Mind_001_en_rojo_intenso-2_k7yyqj.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Mule rojo intenso en espuma moldeada con líneas onduladas."),
+            ("Detalles del par", "Empeine perforado, Swoosh cromado y placa metálica en el talón."),
+            ("Suela y pisada", "22 nodos en naranja intenso y plantilla con inscripción Nike Mind."),
+        ],
+    ),
+
+    crear_producto(
+        57,
+        "Nike Air Max Plus (TN) (Triple White)",
+        "Nike",
+        "$250.000",
+        "v1796960924/Zapatilla_en_perfil_sobre_fondo_c%C3%A1lido-11_z4sqff.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla blanca con jaula ondulada de TPU brillante."),
+            ("Detalles del par", "Escudo Tn Air amarillo y rojo en el talón y detalles reflectivos delanteros."),
+            ("Suela y pisada", "Tuned Air visible en talón y antepié con soporte central curvo."),
+        ],
+    ),
+
+    crear_producto(
+        58,
+        "Nike Air Max Plus (TN) (Triple Black)",
+        "Nike",
+        "$250.000",
+        "v1796960926/Zapatilla_en_perfil_lateral-2_tukfuz.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla negra con jaula ondulada de TPU negro brillante."),
+            ("Detalles del par", "Escudo Tn Air en el talón y detalles reflectivos en la lengüeta."),
+            ("Suela y pisada", "Cámaras Tuned Air ahumadas en talón y antepié."),
+        ],
+    ),
+
+    crear_producto(
+        59,
+        "Adidas Adizero EVO SL (Core Black / Cloud White)",
+        "Adidas",
+        "$250.000",
+        "v1796960925/Zapatilla_de_cat%C3%A1logo_sobre_fondo_gris-6_yydten.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla negra ligera con perfil aerodinámico."),
+            ("Detalles del par", "Tres franjas blancas XL bajan desde los cordones hasta la entresuela."),
+            ("Suela y pisada", "Entresuela gruesa de espuma Lightstrike Pro."),
+        ],
+    ),
+
+    crear_producto(
+        60,
+        "Adidas Adizero EVO SL (Cloud White / Core Black)",
+        "Adidas",
+        "$250.000",
+        "v1796962452/Zapatilla_Spezial_sobre_suelo_gris-5_qjvrfe.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla blanca ligera de silueta deportiva."),
+            ("Detalles del par", "Tres franjas negras XL se extienden hasta la entresuela."),
+            ("Suela y pisada", "Espuma Lightstrike Pro de perfil alto y pisada reactiva."),
+        ],
+    ),
+
+    crear_producto(
+        61,
+        "New Balance 1000 (Mallard Green / Sea Salt)",
+        "New Balance",
+        "$260.000",
+        "v1796962447/New_Balance_1000_en_perfil_lateral_jzueex.png",
+        incluye=["Caja New Balance", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Paneles curvos crema y verde salvia sobre malla gris."),
+            ("Detalles del par", "Cuero liso, gamuza verde musgo y ribetes reflectivos."),
+            ("Suela y pisada", "Suela segmentada verde con ABZORB en talón y antepié."),
+        ],
+    ),
+
+    crear_producto(
+        62,
+        "New Balance 9060 (Rain Cloud / Castlerock)",
+        "New Balance",
+        "$240.000",
+        "v1796962451/Zapatilla_Spezial_en_perfil_sobre_suelo_gris-7_dcodbu.png",
+        incluye=["Caja New Balance", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla y gamuza en dos tonos de gris con silueta ancha."),
+            ("Detalles del par", "N reflectiva, talón traslúcido y emblema rojo en la lengüeta."),
+            ("Suela y pisada", "Entresuela escultural blanca y crema con ABZORB y SBS."),
+        ],
+    ),
+
+    crear_producto(
+        63,
+        "New Balance 9060 (Sea Salt / Concrete / Gum)",
+        "New Balance",
+        "$240.000",
+        "v1796962450/Zapatilla_en_perfil_sobre_fondo_gris_c%C3%A1lido-8_gr4pkx.png",
+        incluye=["Caja New Balance", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla blanca y gamuza gris arena con paneles en gris medio."),
+            ("Detalles del par", "N con borde reflectivo y refuerzo traslúcido en el talón."),
+            ("Suela y pisada", "Amortiguación ABZORB y SBS con base de goma caramelo."),
+        ],
+    ),
+
+    crear_producto(
+        64,
+        "Nike SB Dunk Low Pro (Jarritos)",
+        "Nike",
+        "$250.000",
+        "v1796962454/Zapatilla_Spezial_en_perfil_lateral-1_unu6ug.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Paneles de cáñamo beige con una capa naranja debajo."),
+            ("Detalles del par", "Swoosh verde, jarrita bordada en el talón y lengüeta acolchada."),
+            ("Suela y pisada", "Entresuela blanca con costura naranja, base bicolor y plantilla Zoom Air."),
+        ],
+    ),
+
+    crear_producto(
+        65,
+        "New Balance 9060 (Mushroom Brown)",
+        "New Balance",
+        "$240.000",
+        "v1796962453/Zapatilla_Spezial_en_perfil_lateral-4_vubdww.png",
+        incluye=["Caja New Balance", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla café y gamuza marrón grisácea con cordones al tono."),
+            ("Detalles del par", "N con borde blanco, mini N en la puntera y emblema 9060."),
+            ("Suela y pisada", "Entresuela gruesa café y crema con ABZORB y SBS."),
+        ],
+    ),
+
+    crear_producto(
+        66,
+        "Adidas Samba OG (Alumina / Medium Dark Khaki / Gum)",
+        "Adidas",
+        "$250.000",
+        "v1796962448/Zapatilla_de_perfil_sobre_suelo_c%C3%A1lido-11_is2dgn.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco hueso con puntera en T y talón de gamuza beige."),
+            ("Detalles del par", "Franjas dentadas verde caqui y grabado Samba dorado."),
+            ("Suela y pisada", "Suela baja de caucho café oscuro."),
+        ],
+    ),
+
+    crear_producto(
+        67,
+        "Adidas Samba OG (Valentine's Day / Pink Hearts)",
+        "Adidas",
+        "$250.000",
+        "v1796962449/Zapatilla_Spezial_en_perfil_lateral-10_yy49vr.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco con gamuza rosada estampada con corazones fucsia."),
+            ("Detalles del par", "Franjas magenta y pequeño corazón con ojos bordado junto al talón."),
+            ("Suela y pisada", "Suela clásica de caucho caramelo de perfil bajo."),
+        ],
+    ),
+
+    crear_producto(
+        68,
+        "Adidas Samba OG (Leopard Cream White / Gum)",
+        "Adidas",
+        "$250.000",
+        "v1796962449/Zapatilla_Spezial_sobre_suelo_gris_texturizado-9_oo5lig.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco suave con puntera en T de gamuza crema."),
+            ("Detalles del par", "Franjas y talón con estampado de leopardo texturizado y grabado dorado."),
+            ("Suela y pisada", "Suela baja de goma miel."),
+        ],
+    ),
+
+    crear_producto(
+        69,
+        "Adidas Samba OG (Aurora Coffee / Sandy Pink)",
+        "Adidas",
+        "$250.000",
+        "v1796962448/Zapatilla_Spezial_en_suelo_gris_c%C3%A1lido-12_f4csas.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero liso café chocolate con puntera en T reforzada."),
+            ("Detalles del par", "Franjas dentadas y refuerzo trasero en rosa pastel."),
+            ("Suela y pisada", "Suela baja de caucho café."),
+        ],
+    ),
+
+    crear_producto(
+        70,
+        "Adidas Samba OG (Dark Brown / Cloud White / Gum)",
+        "Adidas",
+        "$250.000",
+        "v1796962453/Zapatilla_Spezial_en_primer_plano-3_bee7tm.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero liso marrón oscuro con puntera en T."),
+            ("Detalles del par", "Tres franjas blancas, talón blanco y nombre Samba dorado."),
+            ("Suela y pisada", "Suela de caucho miel claro de perfil bajo."),
+        ],
+    ),
+
+    crear_producto(
+        71,
+        "New Balance 9060 (Black Castlerock / Triple Black)",
+        "New Balance",
+        "$240.000",
+        "v1796962445/Zapatilla_deportiva_en_perfil_lateral-3_paajab.png",
+        incluye=["Caja New Balance", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Malla negra abierta, gamuza afelpada y lengüeta con cuero liso."),
+            ("Detalles del par", "N gris con borde reflectivo y refuerzo brillante en el talón."),
+            ("Suela y pisada", "Entresuela gruesa gris grafito con ABZORB y SBS."),
+        ],
+    ),
+
+    crear_producto(
+        72,
+        "Adidas Samba OG (Wonder White / Maroon / Gum)",
+        "Adidas",
+        "$250.000",
+        "v1796962446/Zapatilla_en_perfil_lateral_con_luz_c%C3%A1lida-2_yffqcf.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero crema con puntera en T de gamuza beige."),
+            ("Detalles del par", "Franjas, cordones y etiqueta vinotinto con grabado Samba dorado."),
+            ("Suela y pisada", "Suela de goma café oscuro de perfil bajo."),
+        ],
+    ),
+
+    crear_producto(
+        73,
+        "Adidas Handball Spezial (Scarlet / Cloud White / Gum)",
+        "Adidas",
+        "$250.000",
+        "v1796962445/Zapatilla_de_perfil_lateral_con_sombra_solar-4_halvkr.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Gamuza roja con puntera en T de doble costura."),
+            ("Detalles del par", "Franjas y talón blancos con grabado Spezial dorado."),
+            ("Suela y pisada", "Suela baja de caucho café oscuro."),
+        ],
+    ),
+
+    crear_producto(
+        74,
+        "Adidas Sambae (Halo Blue / Off White / Blue Spark Metallic)",
+        "Adidas",
+        "$250.000",
+        "v1796962443/Zapatilla_deportiva_en_perfil_lateral-5_bjn4m8.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero azul pastel con puntera de gamuza blanco hueso."),
+            ("Detalles del par", "Franjas bordadas en blanco y plata con talón metalizado."),
+            ("Suela y pisada", "Plataforma de caucho caramelo semitraslúcido."),
+        ],
+    ),
+
+    crear_producto(
+        75,
+        "Adidas Sambae (Silver Green / Brown / Clear Pink)",
+        "Adidas",
+        "$250.000",
+        "v1796962447/Zapatilla_deportiva_en_perfil_lateral-1_ygpbtp.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero verde salvia con puntera de gamuza beige."),
+            ("Detalles del par", "Franjas bordadas en cobre, talón rosado y nombre Samba dorado."),
+            ("Suela y pisada", "Plataforma de goma caramelo semitraslúcida."),
+        ],
+    ),
+
+    crear_producto(
+        76,
+        "Adidas Sambae (Valentine's Day / Scarlet Red / Cloud White)",
+        "Adidas",
+        "$250.000",
+        "v1796962440/Zapatilla_lateral_sobre_suelo_c%C3%A1lido-10_zezkrf.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero rojo con gamuza afelpada en puntera y ojales."),
+            ("Detalles del par", "Forro satinado, franjas blancas perforadas y etiqueta roja."),
+            ("Suela y pisada", "Plataforma de caucho miel ligeramente traslúcida."),
+        ],
+    ),
+
+    crear_producto(
+        77,
+        "Adidas Sambae (Earth Strata / Sandy Pink / Gum)",
+        "Adidas",
+        "$250.000",
+        "v1796962441/Zapatilla_lateral_sobre_suelo_c%C3%A1lido-9_tbz696.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Capellada en gamuza afelpada café chocolate."),
+            ("Detalles del par", "Franjas dentadas y talón rosa pastel con grabado Samba dorado."),
+            ("Suela y pisada", "Plataforma de goma caramelo semitraslúcida."),
+        ],
+    ),
+
+    crear_producto(
+        78,
+        "Adidas Samba OG (Silver Metallic / Cloud White / Gum)",
+        "Adidas",
+        "$250.000",
+        "v1796962443/Zapatilla_lateral_sobre_suelo_gris_c%C3%A1lido-6_jkkf0g.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero plateado de efecto espejo con textura craquelada."),
+            ("Detalles del par", "Franjas, cordones, lengüeta y talón en blanco crema."),
+            ("Suela y pisada", "Suela baja de caucho miel."),
+        ],
+    ),
+
+    crear_producto(
+        79,
+        "Adidas Sambae (Leopard Off White / Cream White / Core Black)",
+        "Adidas",
+        "$250.000",
+        "v1796962440/Zapatilla_lateral_sobre_suelo_gris_c%C3%A1lido-11_q5jppi.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Base blanco hueso con puntera en T de gamuza texturizada."),
+            ("Detalles del par", "Franjas con estampado de leopardo y refuerzo negro en el talón."),
+            ("Suela y pisada", "Plataforma de caucho caramelo semitraslúcido."),
+        ],
+    ),
+
+    crear_producto(
+        80,
+        "Puma Club II Era (Puma White / Warm White / Gum)",
+        "Puma",
+        "$260.000",
+        "v1796962439/Zapatilla_deportiva_en_perfil_lateral-12_1_bddvzc.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco con puntera en T y paneles de gamuza beige."),
+            ("Detalles del par", "Logo Puma dorado y etiqueta amarilla en la lengüeta."),
+            ("Suela y pisada", "Suela blanca texturizada con plantilla SoftFoam+."),
+        ],
+    ),
+
+    crear_producto(
+        81,
+        "Puma Club II Era (Puma White / Lilac Frost / Gum)",
+        "Puma",
+        "$260.000",
+        "v1796962442/Zapatilla_lateral_sobre_suelo_c%C3%A1lido-7_czmsvx.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco hueso y gamuza gris clara en puntera y ojales."),
+            ("Detalles del par", "Formstrip lila pastel, logo dorado y etiqueta amarilla."),
+            ("Suela y pisada", "Suela miel de perfil bajo con plantilla SoftFoam+."),
+        ],
+    ),
+
+    crear_producto(
+        82,
+        "Puma Club II Era (Prairie Tan / Puma White / Gum)",
+        "Puma",
+        "$260.000",
+        "v1796962436/Zapatilla_deportiva_en_fotograf%C3%ADa_de_producto-6_nvtzfw.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero beige arena con puntera en T de gamuza al tono."),
+            ("Detalles del par", "Formstrip blanco y logos dorados en el lateral y la lengüeta."),
+            ("Suela y pisada", "Suela de caucho miel con plantilla SoftFoam+."),
+        ],
+    ),
+
+    crear_producto(
+        83,
+        "Puma Club II Era (Royal Sapphire / Warm White / Gum)",
+        "Puma",
+        "$260.000",
+        "v1796962441/Zapatilla_deportiva_de_perfil-3_ovoa0q.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Gamuza azul rey con puntera en T de aire retro."),
+            ("Detalles del par", "Formstrip blanco hueso con detalles Puma dorados."),
+            ("Suela y pisada", "Suela miel de perfil bajo con plantilla SoftFoam+."),
+        ],
+    ),
+
+    crear_producto(
+        84,
+        "Puma Club II Era (Warm White / Alpine Snow / Puma Black)",
+        "Puma",
+        "$260.000",
+        "v1796962437/Zapatilla_de_perfil_en_estudio_minimalista-4_k5scmi.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero crema texturizado con paneles de gamuza marfil."),
+            ("Detalles del par", "Formstrip blanco con borde negro, logo dorado y forro celeste."),
+            ("Suela y pisada", "Suela crema de perfil bajo con plantilla SoftFoam+."),
+        ],
+    ),
+
+    crear_producto(
+        85,
+        "Adidas Sambae (Cloud White / Core Black / Gum)",
+        "Adidas",
+        "$260.000",
+        "v1796962435/Zapatilla_deportiva_en_primer_plano-7_cuj4p6.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco con puntera en T de gamuza gris claro."),
+            ("Detalles del par", "Tres franjas negras bordadas, talón negro y nombre Samba dorado."),
+            ("Suela y pisada", "Plataforma de caucho caramelo semitraslúcido."),
+        ],
+    ),
+
+    crear_producto(
+        86,
+        "Puma Club II Era (Warm White / Alpine Snow / Archive Green)",
+        "Puma",
+        "$250.000",
+        "v1796962437/Zapatilla_deportiva_en_vista_lateral-5_p8y9ue.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco hueso y puntera en T de gamuza beige clara."),
+            ("Detalles del par", "Formstrip verde bosque y etiqueta de la lengüeta a juego."),
+            ("Suela y pisada", "Suela miel con logo Puma en relieve y plantilla SoftFoam+."),
+        ],
+    ),
+
+    crear_producto(
+        87,
+        "Puma Club II Era (Ruby Shimmer / Puma White / Gum)",
+        "Puma",
+        "$250.000",
+        "v1796962439/Zapatilla_deportiva_en_perfil_lateral-1_1_vfmtq5.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero vinotinto con puntera y ojales en gamuza magenta."),
+            ("Detalles del par", "Formstrip blanco con logo y etiqueta en dorado."),
+            ("Suela y pisada", "Suela de caucho miel de perfil bajo con plantilla SoftFoam+."),
+        ],
+    ),
+
+    crear_producto(
+        88,
+        "Puma Club II Era (Warm White / New Navy / Gum)",
+        "Puma",
+        "$250.000",
+        "v1796962438/Zapatilla_de_perfil_sobre_suelo_claro-2_z5zh2q.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[
+            ("Diseño y materiales", "Cuero blanco hueso con puntera en T de gamuza beige clara."),
+            ("Detalles del par", "Formstrip azul marino y etiqueta de la lengüeta al tono."),
+            ("Suela y pisada", "Suela de goma miel con logo en relieve y plantilla SoftFoam+."),
+        ],
+    ),
 ]
