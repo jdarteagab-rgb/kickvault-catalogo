@@ -8,10 +8,14 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/experiencia.css') }}">
+
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/experiencia.js') }}"></script>
 </head>
 
 <body>
@@ -22,7 +26,6 @@
             <a class="logo-enlace" href="{{ url_for('inicio') }}" aria-label="KickVault, inicio">
                 <img class="logo" src="{{ logo }}" alt="KickVault">
             </a>
-
             <button class="tema" type="button" aria-label="Cambiar tema" title="Cambiar tema">
                 ☀
             </button>
@@ -30,7 +33,7 @@
     </header>
 
     <main class="contenedor">
-        {% set disponibles = productos | selectattr('tallas') | list %}
+        {% set disponibles = productos | rejectattr('tallas', 'equalto', []) | list %}
 
         {% if disponibles %}
             {% set destacado = disponibles[0] %}
@@ -49,9 +52,16 @@
                 <a class="portada-foto"
                    href="{{ url_for('producto', id=destacado.id) }}"
                    aria-label="Ver {{ destacado.nombre }}">
-                    <img src="{{ destacado.imagen }}" alt="{{ destacado.nombre }}"
+                    <img src="{{ destacado.imagen }}"
+                         alt="{{ destacado.nombre }}"
                          fetchpriority="high">
                 </a>
+
+                <div class="kv-controles" role="group" aria-label="Controles de portada">
+                    <button type="button" id="anterior" aria-label="Par anterior">←</button>
+                    <button type="button" id="pausa">Pausar</button>
+                    <button type="button" id="siguiente" aria-label="Par siguiente">→</button>
+                </div>
             </section>
         {% endif %}
 
@@ -61,7 +71,8 @@
 
                 <label class="busqueda">
                     <span aria-hidden="true">⌕</span>
-                    <input id="buscar" type="search"
+                    <input id="buscar"
+                           type="search"
                            placeholder="Busca un modelo o marca"
                            aria-label="Buscar un modelo o marca">
                 </label>
@@ -73,8 +84,10 @@
                 </button>
 
                 {% for marca in productos | map(attribute='marca') | unique %}
-                    <button type="button" class="filtro"
-                            data-marca="{{ marca }}" aria-pressed="false">
+                    <button type="button"
+                            class="filtro"
+                            data-marca="{{ marca }}"
+                            aria-pressed="false">
                         {{ marca }}
                     </button>
                 {% endfor %}
@@ -86,10 +99,14 @@
                 {% for par in productos %}
                     <a class="tarjeta"
                        href="{{ url_for('producto', id=par.id) }}"
+                       data-vendible="{{ 0 if par.tallas == [] else 1 }}"
                        data-nombre="{{ par.nombre }}"
                        data-marca="{{ par.marca }}">
                         <div class="tarjeta-foto">
-                            <img src="{{ par.imagen }}" alt="{{ par.nombre }}" loading="lazy">
+                            <img src="{{ par.imagen }}"
+                                 alt="{{ par.nombre }}"
+                                 style="view-transition-name: par-{{ par.id }}"
+                                 loading="lazy">
 
                             {% if par.tallas == [] %}
                                 <span class="etiqueta-agotado">Agotado</span>
