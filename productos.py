@@ -2407,7 +2407,7 @@ productos = [
         "Louis Vuitton LV Skate Sneaker (White / Black Monogram)",
         "Louis Vuitton",
         "$260.000",
-        "",
+        "v1797030180/Zapatilla_blanca_con_flor_negra_oebadf.png",
         incluye=["Caja Louis Vuitton", "Un par de medias blancas"],
         caracteristicas=[("Diseño y detalles", "Malla crema, cuero blanco, flor Monogram negra y acentos oscuros en el talón. Lengüeta LV since 54, cordones dobles y chapa Vuitton. Puntera cuadriculada y suela blanca con flores grabadas.")],
     ),
