@@ -8,114 +8,25 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap"
-          rel="stylesheet">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/experiencia.css') }}">
 
-    <style>
-        .ficha > .galeria {
-            min-width: 0;
-        }
-
-        .carrusel-producto {
-            overflow: hidden;
-            border: 1px solid var(--linea);
-            border-radius: 25px;
-            background: var(--panel);
-        }
-
-        .carrusel-pista {
-            display: flex;
-            align-items: flex-start;
-            width: 100%;
-            overflow-x: auto;
-            scroll-snap-type: x mandatory;
-            overscroll-behavior-x: contain;
-            scrollbar-width: none;
-        }
-
-        .carrusel-pista::-webkit-scrollbar {
-            display: none;
-        }
-
-        .carrusel-pista:focus-visible {
-            outline: 2px solid var(--acento);
-            outline-offset: -3px;
-        }
-
-        .carrusel-foto {
-            flex: 0 0 100%;
-            min-width: 0;
-            margin: 0;
-            scroll-snap-align: start;
-        }
-
-        .carrusel-foto img {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .carrusel-controles {
-            display: flex;
-            gap: 8px;
-            padding: 12px;
-            border-top: 1px solid var(--linea);
-        }
-
-        .carrusel-controles button {
-            flex: 1;
-            min-height: 44px;
-            padding: 8px 12px;
-            border: 1px solid var(--linea);
-            border-radius: 12px;
-            color: var(--texto);
-            background: var(--panel);
-            font-weight: 700;
-        }
-
-        .carrusel-controles button[aria-pressed="true"] {
-            border-color: var(--acento);
-            color: var(--sobre-acento);
-            background: var(--acento);
-        }
-
-        .caracteristicas {
-            margin-bottom: 0;
-            padding-left: 1.2em;
-            color: var(--suave);
-        }
-
-        .caracteristicas li + li {
-            margin-top: .7em;
-        }
-
-        .caracteristicas strong {
-            color: var(--texto);
-        }
-
-        @media (prefers-reduced-motion: no-preference) {
-            .carrusel-controles button {
-                transition: background-color .2s, color .2s, transform .2s;
-            }
-
-            .carrusel-controles button:active {
-                transform: scale(.97);
-            }
-        }
-    </style>
+    <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/experiencia.js') }}"></script>
 </head>
 
 <body>
     {% set logo = 'https://res.cloudinary.com/mgqbdz81/image/upload/v1796448541/DLEx5-Photoroom_gukjv2.png' %}
+    {% set tallas_consulta = producto.tallas if producto.tallas is not none else range(36, 45) %}
 
     <header class="cabecera">
         <div class="contenedor cabecera-interior">
             <a class="logo-enlace" href="{{ url_for('inicio') }}" aria-label="KickVault, inicio">
                 <img class="logo" src="{{ logo }}" alt="KickVault">
             </a>
-
             <button class="tema" type="button" aria-label="Cambiar tema" title="Cambiar tema">
                 ☀
             </button>
@@ -127,42 +38,64 @@
 
         <section class="ficha" aria-labelledby="nombre-par">
             <div class="galeria">
-                {% if producto.foto_accesorios %}
-                    <section class="carrusel-producto" aria-label="Fotos del par y sus accesorios">
-                        <div id="pista-fotos" class="carrusel-pista"
-                             role="group" aria-label="Galería de dos fotos" tabindex="0">
-                            <figure class="carrusel-foto">
-                                <img src="{{ producto.imagen }}"
-                                     alt="{{ producto.nombre }}"
-                                     fetchpriority="high">
-                            </figure>
+                <section class="kv-galeria" aria-label="Fotos de {{ producto.nombre }}">
+                    <div class="kv-pista"
+                         id="pista-fotos"
+                         role="group"
+                         aria-label="Galería de fotos"
+                         tabindex="0">
 
-                            <figure class="carrusel-foto">
+                        <figure class="kv-foto">
+                            <img src="{{ producto.imagen }}"
+                                 alt="{{ producto.nombre }}"
+                                 style="view-transition-name: par-{{ producto.id }}"
+                                 fetchpriority="high">
+                        </figure>
+
+                        {% if producto.foto_accesorios %}
+                            <figure class="kv-foto">
                                 <img src="{{ producto.foto_accesorios }}"
-                                     alt="Caja y medias de {{ producto.marca }}">
+                                     alt="Foto de referencia de los accesorios de {{ producto.marca }}">
                             </figure>
-                        </div>
+                        {% endif %}
+                    </div>
 
-                        <div class="carrusel-controles" role="group" aria-label="Elegir foto">
-                            <button type="button" data-foto="0"
-                                    aria-controls="pista-fotos" aria-pressed="true">
+                    {% if producto.foto_accesorios %}
+                        <div class="kv-controles-fotos"
+                             role="group"
+                             aria-label="Elegir foto">
+                            <button type="button"
+                                    data-foto="0"
+                                    aria-controls="pista-fotos"
+                                    aria-pressed="true">
                                 Zapatilla
                             </button>
-                            <button type="button" data-foto="1"
-                                    aria-controls="pista-fotos" aria-pressed="false">
+                            <button type="button"
+                                    data-foto="1"
+                                    aria-controls="pista-fotos"
+                                    aria-pressed="false">
                                 Accesorios
                             </button>
+                            <span class="kv-indicador" aria-hidden="true"></span>
                         </div>
-                    </section>
-                {% else %}
-                    <div class="foto-principal">
-                        <img src="{{ producto.imagen }}" alt="{{ producto.nombre }}"
-                             fetchpriority="high">
-                    </div>
-                {% endif %}
+                    {% endif %}
+                </section>
+
+                <div class="kv-acciones">
+                    <button type="button" id="zoom">Ampliar foto</button>
+
+                    {% if producto.caracteristicas %}
+                        <button type="button" id="puntos" aria-pressed="false">
+                            Ver detalles en la foto
+                        </button>
+                    {% endif %}
+                </div>
+
+                <p id="detalle-foto" aria-live="polite" hidden></p>
 
                 {% if producto.video %}
-                    <video class="video-par" controls muted playsinline loop preload="metadata"
+                    <video class="video-par"
+                           controls muted playsinline loop preload="metadata"
                            aria-label="Video de {{ producto.nombre }}">
                         <source src="{{ producto.video }}">
                     </video>
@@ -174,7 +107,14 @@
                 <h1 id="nombre-par">{{ producto.nombre }}</h1>
                 <p class="precio-ficha">{{ producto.precio }}</p>
 
-                {% if producto.tallas %}
+                <div class="kv-acciones">
+                    <button type="button" id="abrir-guia">¿Cuál es mi talla?</button>
+                    <button type="button" id="compartir">Compartir este par</button>
+                </div>
+
+                <p id="aviso" role="status"></p>
+
+                {% if tallas_consulta %}
                     <form id="pedido"
                           data-nombre="{{ producto.nombre }}"
                           data-precio="{{ producto.precio }}">
@@ -182,9 +122,12 @@
                             <legend>Elige tu talla <small>EU</small></legend>
 
                             <div class="tallas">
-                                {% for talla in producto.tallas %}
+                                {% for talla in tallas_consulta %}
                                     <label class="talla">
-                                        <input type="radio" name="talla" value="{{ talla }}" required>
+                                        <input type="radio"
+                                               name="talla"
+                                               value="{{ talla }}"
+                                               required>
                                         <span>{{ talla }}</span>
                                     </label>
                                 {% endfor %}
@@ -196,20 +139,10 @@
                         </p>
 
                         <button class="boton boton-lima boton-pedido" type="submit">
-                            <span id="texto-pedido">Consultar por WhatsApp</span>
+                            <span id="texto-pedido">Consultar disponibilidad por WhatsApp</span>
                             <span aria-hidden="true">↗</span>
                         </button>
                     </form>
-
-                {% elif producto.tallas is none %}
-                    {% set mensaje = '¡Hola, KickVault! Vi ' ~ producto.nombre ~ ' a ' ~ producto.precio ~ '. ¿Qué tallas tienen disponibles?' %}
-
-                    <a class="boton boton-lima boton-pedido"
-                       href="https://wa.me/573145691025?{{ {'text': mensaje} | urlencode }}"
-                       target="_blank" rel="noopener">
-                        Consultar tallas por WhatsApp ↗
-                    </a>
-
                 {% else %}
                     <p class="agotado">Este par está agotado por el momento.</p>
                 {% endif %}
@@ -222,7 +155,15 @@
 
                     <ul class="lista-kit">
                         {% for accesorio in producto.incluye %}
-                            <li>{{ accesorio }}</li>
+                            <li>
+                                {% if 'medias' in accesorio|lower and producto.marca not in ['Jordan', 'Puma'] %}
+                                    Un par de medias blancas
+                                {% elif accesorio.startswith('Caja ') and producto.marca in ['ASICS', 'Vicinity'] %}
+                                    Caja de empaque
+                                {% else %}
+                                    {{ accesorio }}
+                                {% endif %}
+                            </li>
                         {% endfor %}
                     </ul>
                 </details>
@@ -250,23 +191,85 @@
                         {% endif %}
                     </details>
                 {% endif %}
+
+                <details class="acordeon">
+                    <summary>
+                        <span>Pago y envío</span>
+                        <span class="icono-mas" aria-hidden="true">+</span>
+                    </summary>
+
+                    <p>
+                        Confirmamos el modelo y la talla contigo por WhatsApp.
+                        <strong>Las zapatillas se pagan por anticipado.</strong>
+                        Despachamos desde Sibaté, Cundinamarca.
+                        <strong>El envío lo pagas a Coordinadora cuando recibes el paquete en casa.</strong>
+                    </p>
+
+                    <table class="kv-tabla kv-envios">
+                        <caption>Envío aproximado desde Sibaté</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Destino</th>
+                                <th scope="col">Flete en COP</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set envios = [
+                                ('Bogotá', '$17.230'),
+                                ('Medellín', '$30.270'),
+                                ('Cali', '$30.270'),
+                                ('Barranquilla', '$30.270'),
+                                ('Cartagena', '$30.270'),
+                                ('Bucaramanga', '$30.270'),
+                                ('Pereira', '$30.270'),
+                                ('Ibagué', '$30.270'),
+                                ('Manizales', '$30.270'),
+                                ('Armenia', '$30.270')
+                            ] %}
+
+                            {% for ciudad, valor in envios %}
+                                <tr>
+                                    <td>{{ ciudad }}</td>
+                                    <td>{{ valor }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+
+                    <p>
+                        Cotizaciones del 10 de diciembre de 2026 para una caja
+                        de 33 × 16 × 15 cm, peso real de 1 kg y $100.000 declarados.
+                        El valor final depende del destino, las medidas, el peso
+                        y el valor declarado del paquete.
+                    </p>
+
+                    <a href="https://coordinadora.com/envios/cotizar-un-envio/"
+                       target="_blank"
+                       rel="noopener">
+                        Cotizar otro destino con Coordinadora ↗
+                    </a>
+                </details>
             </div>
         </section>
 
         {% if relacionados %}
-            <section class="catalogo">
-                <h2>Más de {{ producto.marca }}</h2>
+            <section class="catalogo" aria-labelledby="titulo-relacionados">
+                <h2 id="titulo-relacionados">Más de {{ producto.marca }}</h2>
 
                 <div class="rejilla">
                     {% for par in relacionados %}
                         <a class="tarjeta" href="{{ url_for('producto', id=par.id) }}">
                             <div class="tarjeta-foto">
-                                <img src="{{ par.imagen }}" alt="{{ par.nombre }}" loading="lazy">
+                                <img src="{{ par.imagen }}"
+                                     alt="{{ par.nombre }}"
+                                     style="view-transition-name: par-{{ par.id }}"
+                                     loading="lazy">
                             </div>
 
                             <div class="tarjeta-info">
                                 <span class="marca">{{ par.marca }}</span>
                                 <h3>{{ par.nombre }}</h3>
+
                                 <div class="tarjeta-pie">
                                     <strong>{{ par.precio }}</strong>
                                     <span class="flecha" aria-hidden="true">↗</span>
@@ -279,49 +282,98 @@
         {% endif %}
     </main>
 
-    {% if producto.foto_accesorios %}
-        <script>
-            (() => {
-                const pista = document.getElementById("pista-fotos");
-                const fotos = [...pista.querySelectorAll(".carrusel-foto")];
-                const botones = document.querySelectorAll(".carrusel-controles button");
-                const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)");
+    <dialog class="kv-dialogo" id="visor" aria-label="Foto ampliada del producto">
+        <button class="kv-cerrar" type="button">Cerrar ×</button>
+        <div class="kv-scroll">
+            <img id="ampliada" alt="">
+        </div>
+    </dialog>
 
-                function actualizarCarrusel() {
-                    if (!pista.clientWidth) return;
+    <dialog class="kv-dialogo" id="guia" aria-labelledby="titulo-guia">
+        <button class="kv-cerrar" type="button">Cerrar ×</button>
+        <img class="kv-logo-guia" src="{{ logo }}" alt="KickVault">
 
-                    const posicion = Math.round(pista.scrollLeft / pista.clientWidth);
-                    const indice = Math.max(0, Math.min(posicion, fotos.length - 1));
-                    const altura = fotos[indice].getBoundingClientRect().height;
+        <h2 id="titulo-guia">Encuentra tu talla</h2>
 
-                    if (altura > 0) {
-                        pista.style.height = `${altura}px`;
-                    }
+        <p>
+            Ponte las medias que usarías con este par. De pie sobre una hoja,
+            marca el talón y la punta del dedo más largo. Mide entre las marcas
+            y repite con el otro pie. Usa la mayor de las dos medidas.
+        </p>
 
-                    botones.forEach(boton => {
-                        const activo = Number(boton.dataset.foto) === indice;
-                        boton.setAttribute("aria-pressed", String(activo));
-                    });
-                }
+        {% if producto.marca in ['Nike', 'Jordan'] %}
+            <details>
+                <summary>Ver equivalencias de referencia Nike</summary>
 
-                botones.forEach(boton => {
-                    boton.addEventListener("click", () => {
-                        pista.scrollTo({
-                            left: Number(boton.dataset.foto) * pista.clientWidth,
-                            behavior: movimientoReducido.matches ? "auto" : "smooth"
-                        });
-                    });
-                });
+                <table class="kv-tabla">
+                    <caption>Tallas de adulto · longitud aproximada del pie</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Pie (cm)</th>
+                            <th scope="col">EU</th>
+                            <th scope="col">US hombre</th>
+                            <th scope="col">US mujer</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% set guia_nike = [
+                            ('22,1', '36',   '4',   '5,5'),
+                            ('22,4', '36,5', '4,5', '6'),
+                            ('22,9', '37,5', '5',   '6,5'),
+                            ('23,3', '38',   '5,5', '7'),
+                            ('23,7', '38,5', '6',   '7,5'),
+                            ('24,1', '39',   '6,5', '8'),
+                            ('24,5', '40',   '7',   '8,5'),
+                            ('24,9', '40,5', '7,5', '9'),
+                            ('25,4', '41',   '8',   '9,5'),
+                            ('25,9', '42',   '8,5', '10'),
+                            ('26,2', '42,5', '9',   '10,5'),
+                            ('26,7', '43',   '9,5', '11'),
+                            ('27,1', '44',   '10',  '11,5')
+                        ] %}
 
-                pista.querySelectorAll("img").forEach(imagen => {
-                    imagen.addEventListener("load", actualizarCarrusel);
-                });
+                        {% for fila in guia_nike %}
+                            <tr>
+                                {% for dato in fila %}
+                                    <td>{{ dato }}</td>
+                                {% endfor %}
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
 
-                pista.addEventListener("scroll", actualizarCarrusel, { passive: true });
-                window.addEventListener("resize", actualizarCarrusel);
-                actualizarCarrusel();
-            })();
-        </script>
-    {% endif %}
+                <p>
+                    Esta tabla es orientativa. La medida corresponde al largo del pie.
+                    Confirmamos contigo la horma y la disponibilidad del modelo.
+                </p>
+
+                <a href="https://www.nike.com/es/size-fit/zapatillas-para-hombre"
+                   target="_blank" rel="noopener">
+                    Consultar la tabla original de Nike ↗
+                </a>
+            </details>
+        {% else %}
+            <p>
+                La equivalencia americana cambia según la marca y la horma.
+                Envíanos tu medida para revisar la talla de este modelo.
+            </p>
+        {% endif %}
+
+        <form id="medida">
+            <label>
+                Largo de tu pie en cm
+                <input name="cm"
+                       type="number"
+                       min="10"
+                       max="40"
+                       step="0.1"
+                       inputmode="decimal"
+                       placeholder="26,5"
+                       required>
+            </label>
+
+            <button type="submit">Consultar mi talla por WhatsApp ↗</button>
+        </form>
+    </dialog>
 </body>
 </html>
