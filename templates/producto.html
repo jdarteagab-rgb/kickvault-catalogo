@@ -307,68 +307,35 @@
 
         <h2 id="titulo-guia">Encuentra tu talla</h2>
 
-        <p>
-            Ponte las medias que usarías con este par. De pie sobre una hoja,
-            marca el talón y la punta del dedo más largo. Mide entre las marcas
-            y repite con el otro pie. Usa la mayor de las dos medidas.
+        <p><strong>24 cm de largo de pie → talla 38 EU</strong><br>
+            Referencia de KickVault. El ajuste puede variar con la horma de este modelo.
         </p>
 
-        {% if producto.marca in ['Nike', 'Jordan'] %}
+        <p>
+            Ponte las medias que usarías con este par. De pie sobre una hoja,
+            marca el talón y la punta del dedo más largo. Mide en línea recta,
+            repite con el otro pie y usa la medida mayor.
+            Toma la medida directamente del pie, de talón a punta.
+        </p>
+
+        <p>Si obtienes otra medida o dudas entre dos tallas, envíanos los
+            centímetros por WhatsApp y te ayudamos con este par.</p>
+
+        {% set guias_marca = {
+            'Nike': 'https://www.nike.com/es/size-fit/zapatillas-para-hombre',
+            'Jordan': 'https://www.nike.com/es/size-fit/zapatillas-para-hombre',
+            'Adidas': 'https://www.adidas.co/ayuda/producto/cual-es-mi-talla-adidas',
+            'New Balance': 'https://www.newbalance.com/size-guide.html'
+        } %}
+        {% if producto.marca in guias_marca %}
             <details>
-                <summary>Ver equivalencias de referencia Nike</summary>
-
-                <table class="kv-tabla">
-                    <caption>Tallas de adulto · longitud aproximada del pie</caption>
-                    <thead>
-                        <tr>
-                            <th scope="col">Pie (cm)</th>
-                            <th scope="col">EU</th>
-                            <th scope="col">US hombre</th>
-                            <th scope="col">US mujer</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% set guia_nike = [
-                            ('22,1', '36',   '4',   '5,5'),
-                            ('22,4', '36,5', '4,5', '6'),
-                            ('22,9', '37,5', '5',   '6,5'),
-                            ('23,3', '38',   '5,5', '7'),
-                            ('23,7', '38,5', '6',   '7,5'),
-                            ('24,1', '39',   '6,5', '8'),
-                            ('24,5', '40',   '7',   '8,5'),
-                            ('24,9', '40,5', '7,5', '9'),
-                            ('25,4', '41',   '8',   '9,5'),
-                            ('25,9', '42',   '8,5', '10'),
-                            ('26,2', '42,5', '9',   '10,5'),
-                            ('26,7', '43',   '9,5', '11'),
-                            ('27,1', '44',   '10',  '11,5')
-                        ] %}
-
-                        {% for fila in guia_nike %}
-                            <tr>
-                                {% for dato in fila %}
-                                    <td>{{ dato }}</td>
-                                {% endfor %}
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-
-                <p>
-                    Esta tabla es orientativa. La medida corresponde al largo del pie.
-                    Confirmamos contigo la horma y la disponibilidad del modelo.
-                </p>
-
-                <a href="https://www.nike.com/es/size-fit/zapatillas-para-hombre"
-                   target="_blank" rel="noopener">
-                    Consultar la tabla original de Nike ↗
+                <summary>Equivalencias US y EU del fabricante</summary>
+                <p>Selecciona la tabla correspondiente al modelo y al tallaje de hombre o mujer.
+                    Si mediste tu pie, busca la columna de longitud del pie.</p>
+                <a href="{{ guias_marca[producto.marca] }}" target="_blank" rel="noopener">
+                    Abrir guía oficial de {{ 'Nike' if producto.marca == 'Jordan' else producto.marca }} ↗
                 </a>
             </details>
-        {% else %}
-            <p>
-                La equivalencia americana cambia según la marca y la horma.
-                Envíanos tu medida para revisar la talla de este modelo.
-            </p>
         {% endif %}
 
         <form id="medida">
