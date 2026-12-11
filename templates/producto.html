@@ -307,36 +307,29 @@
 
         <h2 id="titulo-guia">Encuentra tu talla</h2>
 
-        <p><strong>24 cm de largo de pie → talla 38 EU</strong><br>
-            Referencia de KickVault. El ajuste puede variar con la horma de este modelo.
-        </p>
+        <p>Con las medias que usarías con este par, mide ambos pies de talón a punta
+            mientras estás de pie. Busca la medida del pie más largo.</p>
 
-        <p>
-            Ponte las medias que usarías con este par. De pie sobre una hoja,
-            marca el talón y la punta del dedo más largo. Mide en línea recta,
-            repite con el otro pie y usa la medida mayor.
-            Toma la medida directamente del pie, de talón a punta.
-        </p>
+        <table class="kv-tabla">
+            <caption>Guía KickVault · tallas de adulto</caption>
+            <thead>
+                <tr><th scope="col">Largo del pie (cm)</th><th scope="col">Talla europea (EU)</th></tr>
+            </thead>
+            <tbody>
+                {% for cm, eu in [('23,2', 36), ('23,8', 37), ('24,5', 38),
+                                  ('25,2', 39), ('25,8', 40), ('26,5', 41),
+                                  ('27,2', 42), ('27,8', 43), ('28,5', 44)] %}
+                    <tr>
+                        <td>{% if eu == 38 %}<strong>{{ cm }}</strong>{% else %}{{ cm }}{% endif %}</td>
+                        <td>{% if eu == 38 %}<strong>{{ eu }}</strong>{% else %}{{ eu }}{% endif %}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
 
-        <p>Si obtienes otra medida o dudas entre dos tallas, envíanos los
-            centímetros por WhatsApp y te ayudamos con este par.</p>
-
-        {% set guias_marca = {
-            'Nike': 'https://www.nike.com/es/size-fit/zapatillas-para-hombre',
-            'Jordan': 'https://www.nike.com/es/size-fit/zapatillas-para-hombre',
-            'Adidas': 'https://www.adidas.co/ayuda/producto/cual-es-mi-talla-adidas',
-            'New Balance': 'https://www.newbalance.com/size-guide.html'
-        } %}
-        {% if producto.marca in guias_marca %}
-            <details>
-                <summary>Equivalencias US y EU del fabricante</summary>
-                <p>Selecciona la tabla correspondiente al modelo y al tallaje de hombre o mujer.
-                    Si mediste tu pie, busca la columna de longitud del pie.</p>
-                <a href="{{ guias_marca[producto.marca] }}" target="_blank" rel="noopener">
-                    Abrir guía oficial de {{ 'Nike' if producto.marca == 'Jordan' else producto.marca }} ↗
-                </a>
-            </details>
-        {% endif %}
+        <p>La referencia de KickVault es <strong>24,5 cm = 38 EU</strong>.
+            Las demás medidas son aproximadas y el ajuste puede variar según la horma.
+            Si quedas entre dos tallas, envíanos tu medida para revisar este modelo.</p>
 
         <form id="medida">
             <label>
