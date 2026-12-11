@@ -215,7 +215,7 @@
             });
 
             if (indicador && pista.clientWidth) {
-                const avance = Math.min(1, Math.max(0, pista.scrollLeft / pista.clientWidth));
+                const avance = Math.min(fotos.length - 1, Math.max(0, pista.scrollLeft / pista.clientWidth));
                 indicador.style.setProperty("--kv-avance", `${avance * 100}%`);
             }
         }

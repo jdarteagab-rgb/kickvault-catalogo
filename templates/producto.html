@@ -52,6 +52,12 @@
                                  fetchpriority="high">
                         </figure>
 
+                        {% for foto in producto.fotos_adicionales %}
+                            <figure class="kv-foto">
+                                <img src="{{ foto }}" alt="{{ producto.nombre }} · Foto {{ loop.index + 1 }}">
+                            </figure>
+                        {% endfor %}
+
                         {% if producto.foto_accesorios %}
                             <figure class="kv-foto">
                                 <img src="{{ producto.foto_accesorios }}"
@@ -60,8 +66,9 @@
                         {% endif %}
                     </div>
 
-                    {% if producto.foto_accesorios %}
-                        <div class="kv-controles-fotos"
+                    {% set total_fotos = 1 + producto.fotos_adicionales|length + (1 if producto.foto_accesorios else 0) %}
+                    {% if total_fotos > 1 %}
+                        <div style="--total-fotos: {{ total_fotos }}" class="kv-controles-fotos"
                              role="group"
                              aria-label="Elegir foto">
                             <button type="button"
@@ -70,12 +77,17 @@
                                     aria-pressed="true">
                                 Zapatilla
                             </button>
+                            {% for foto in producto.fotos_adicionales %}
+                                <button type="button" data-foto="{{ loop.index }}" aria-controls="pista-fotos" aria-pressed="false">Foto {{ loop.index + 1 }}</button>
+                            {% endfor %}
+                            {% if producto.foto_accesorios %}
                             <button type="button"
-                                    data-foto="1"
+                                    data-foto="{{ total_fotos - 1 }}"
                                     aria-controls="pista-fotos"
                                     aria-pressed="false">
                                 Accesorios
                             </button>
+                            {% endif %}
                             <span class="kv-indicador" aria-hidden="true"></span>
                         </div>
                     {% endif %}

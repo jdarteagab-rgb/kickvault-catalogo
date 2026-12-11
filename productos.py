@@ -35,6 +35,7 @@ def crear_producto(
     video="",
     incluye=None,
     foto_accesorios=None,
+    fotos_adicionales=(),
 ):
     # Con tallas=None, app.py muestra tallas EU para consultar por WhatsApp.
     # Una lista vacía indica que el modelo está agotado.
@@ -46,7 +47,8 @@ def crear_producto(
         "nombre": nombre,
         "marca": marca,
         "precio": precio,
-        "imagen": BASE_IMAGENES + imagen,
+        "imagen": BASE_IMAGENES + imagen if imagen else "/static/foto-pendiente.svg",
+        "fotos_adicionales": [BASE_IMAGENES + foto for foto in fotos_adicionales],
         "video": video,
         "tallas": list(tallas) if tallas is not None else None,
         "incluye": list(incluye),
@@ -1338,6 +1340,7 @@ productos = [
         "$250.000",
         "v1796960926/Zapatilla_en_perfil_lateral-2_tukfuz.png",
         incluye=["Caja Nike", "Un par de medias blancas"],
+        fotos_adicionales=["v1796988969/Zapatilla_protagonista_en_perfil_lateral-9_j6hq6x.png"],
         caracteristicas=[
             ("Diseño y materiales", "Malla negra con jaula ondulada de TPU negro brillante."),
             ("Detalles del par", "Escudo Tn Air en el talón y detalles reflectivos en la lengüeta."),
@@ -1763,5 +1766,739 @@ productos = [
             ("Detalles del par", "Formstrip azul marino y etiqueta de la lengüeta al tono."),
             ("Suela y pisada", "Suela de goma miel con logo en relieve y plantilla SoftFoam+."),
         ],
+    ),
+
+    crear_producto(
+        89,
+        "Louis Vuitton LV Skate Sneaker (Grey / Blue / Navy)",
+        "Louis Vuitton",
+        "$260.000",
+        "v1796988974/Zapatilla_LV_azul_y_gris-8_p24cnh.png",
+        incluye=["Caja Louis Vuitton", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Flor Monogram blanca sobre malla marino, paneles grises, cordones dobles blancos, forro Monogram y talón LV since 54.")],
+        fotos_adicionales=["v1796988960/Zapatilla_%C3%BAnica_de_perfil_sobre_fondo_neutro-31_ro7pt8.png"],
+    ),
+
+    crear_producto(
+        90,
+        "Nike Air Max Plus SE (TN) (Night Maroon / Metallic Silver)",
+        "Nike",
+        "$250.000",
+        "v1796988962/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-27_ffc5av.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Jaula cromada sobre malla vinotinto, cámaras Tuned Air a juego, mini Swoosh negro y escudo Tn Air.")],
+    ),
+
+    crear_producto(
+        91,
+        "Louis Vuitton LV Skate Sneaker (Black / White Tweed)",
+        "Louis Vuitton",
+        "$260.000",
+        "v1796988963/Zapatilla_lateral_sobre_fondo_neutro-26_fcw3ni.png",
+        incluye=["Caja Louis Vuitton", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Tweed negro con destellos, cuello peludo, flor blanca, cordones dobles con chapa Vuitton y suela bicolor.")],
+    ),
+
+    crear_producto(
+        92,
+        "Louis Vuitton LV Trainer Sneaker (Black Crystals / Pearl Beads)",
+        "Louis Vuitton",
+        "$260.000",
+        "v1796988961/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-28_g1ga1t.png",
+        incluye=["Caja Louis Vuitton", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cristales negros y plateados formando monogramas, tres perlas blancas en los cordones y suela negra grabada.")],
+    ),
+
+    crear_producto(
+        93,
+        "Louis Vuitton LV Skate Sneaker (Triple Black / Crystal Sparkle)",
+        "Louis Vuitton",
+        "$260.000",
+        "v1796988961/Zapatilla_protagonista_sobre_fondo_neutro-30_jdscka.png",
+        incluye=["Caja Louis Vuitton", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Malla negra con microcristales, flor en relieve, lengüeta acolchada, cordones dobles y suela negra Monogram.")],
+    ),
+
+    crear_producto(
+        94,
+        "Dior B22 (Black / Reflective Silver)",
+        "Dior",
+        "$270.000",
+        "v1796988958/Zapatilla_%C3%BAnica_sobre_fondo_gris_c%C3%A1lido-36_yjaacv.png",
+        incluye=["Caja Dior", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Malla y cuero negro perforado, ribetes plateados reflectivos, placa DIOR lateral y suela escultural mate.")],
+    ),
+
+    crear_producto(
+        95,
+        "Louis Vuitton LV Skate Sneaker (Cream White / Silver Crystals / Faux Fur)",
+        "Louis Vuitton",
+        "$270.000",
+        "v1796988971/Zapatilla_LV_marfil_y_topo_con_pedrer%C3%ADa-14_ena2hd.png",
+        incluye=["Caja Louis Vuitton", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cristales plateados, cuello de pelo sintético gris, malla crema, puntera gris, chapa Vuitton y talón LV since 54.")],
+    ),
+
+    crear_producto(
+        96,
+        "Adidas Forum Mid (Off White / Collegiate Green)",
+        "Adidas",
+        "$260.000",
+        "v1796988959/Zapatilla_%C3%BAnica_en_estudio_c%C3%A1lido-35_pqbfdo.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Media caña con correa, cuero hueso y gamuza beige, franjas verde bosque y suela verde sobre entresuela crema.")],
+    ),
+
+    crear_producto(
+        97,
+        "Air Jordan 12 Retro (Black / Metallic Gold)",
+        "Jordan",
+        "$260.000",
+        "v1796988960/Zapatilla_lateral_en_fondo_gris-34_q3mppz.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Nobuk negro, costuras radiales y textura reptil. Ojales, placa Jumpman y bordados dorados. Zoom Air y suela negra.")],
+    ),
+
+    crear_producto(
+        98,
+        "Air Jordan 12 Retro (Black / Varsity Red / Bred)",
+        "Jordan",
+        "$260.000",
+        "v1796988958/Zapatilla_%C3%BAnica_de_perfil_en_estudio-37_yuqjwj.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Nobuk negro acolchado y textura reptil, ojales y placa Jumpman rojos. Zoom Air de longitud completa.")],
+    ),
+
+    crear_producto(
+        99,
+        "Air Jordan 4 Retro (Military Blue / Industrial Blue)",
+        "Jordan",
+        "$250.000",
+        "v1796988957/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-38_ipc0zm.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero hueso, gamuza gris, ojales azules, rejilla blanca con fondo azul, alas blancas y cámara visible.")],
+        fotos_adicionales=["v1796988939/Zapatilla_deportiva_en_perfil_lateral-20_qiygxt.png"],
+    ),
+
+    crear_producto(
+        100,
+        "Air Jordan 4 RM (Anthracite / Dark Smoke Grey / University Red)",
+        "Jordan",
+        "$250.000",
+        "v1796988957/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-40_gwqe75.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Perfil bajo con jaula gris humo, gamuza carbón y malla balística. Mini Swoosh rojo y cámara roja sobre blanco.")],
+    ),
+
+    crear_producto(
+        101,
+        "Air Jordan 4 RM (Black Cat / Triple Black)",
+        "Jordan",
+        "$250.000",
+        "v1796989906/Air_Jordan_4_RM_negra_dt1stk.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Jaula TPU negro mate, gamuza y malla balística, cámara oscurecida y Jumpman blanco.")],
+    ),
+
+    crear_producto(
+        102,
+        "Air Jordan 4 Retro (Military Black)",
+        "Jordan",
+        "$250.000",
+        "v1796988957/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-41_dd5esj.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco texturizado, puntera gris, ojales negros, alas gris piedra, malla blanca y cámara visible.")],
+    ),
+
+    crear_producto(
+        103,
+        "Nike Mind 002 (Light Violet Ore / Purple Smoke / Hyper Crimson)",
+        "Nike",
+        "$250.000",
+        "v1796988956/Zapatilla_de_perfil_sobre_fondo_gris_c%C3%A1lido-42_kyxyro.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Tejido lila perforado con cordones, ojal metálico y mini Swoosh cromado. Espuma púrpura con 22 nodos naranja.")],
+    ),
+
+    crear_producto(
+        104,
+        "Nike Kyrie 4 (Equality / BHM)",
+        "Nike",
+        "$330.000",
+        "v1796988955/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-43_vxsavp.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Estampado EQUALITY negro sobre blanco. Dientes laterales rojos y base roja, negra y verde. Cushlon y Zoom Air.")],
+    ),
+
+    crear_producto(
+        105,
+        "Air Jordan 4 Retro (Sail / Metallic Gold)",
+        "Jordan",
+        "$250.000",
+        "v1796988955/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-44_wqvwqk.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero y malla crema, ojales dorados efecto espejo y entresuela blanca y crema con cámara visible.")],
+    ),
+
+    crear_producto(
+        106,
+        "ASICS Sky Elite FF 3 (White / Dragon Fruit)",
+        "ASICS",
+        "$320.000",
+        "v1796988954/Zapatilla_%C3%BAnica_sobre_fondo_gris_c%C3%A1lido-45_cdkjiw.png",
+        incluye=["Caja negra", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Entresuela fucsia FF BLAST PLUS ECO, franjas negras sobre blanco, talón tornasol y sistema RISETRUSS.")],
+    ),
+
+    crear_producto(
+        107,
+        "Adidas Gazelle Bold (Core Black / Cloud White / Off White)",
+        "Adidas",
+        "$250.000",
+        "v1796988954/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-46_g0oemj.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Plataforma crema de tres niveles, gamuza negra con puntera en T, franjas blancas y Gazelle en dorado.")],
+    ),
+
+    crear_producto(
+        108,
+        "Nike SB Gato (Black / Blue Glow / Pink Flash)",
+        "Nike",
+        "$300.000",
+        "v1796988952/Zapatilla_%C3%BAnica_en_perfil_lateral_de_cat%C3%A1logo-49_i8ypa5.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cuero sintético negro, malla y gamuza, Swoosh delineado azul, cordones extra celestes, Lunarlon y base fucsia y azul.")],
+    ),
+
+    crear_producto(
+        109,
+        "Air Jordan 3 Retro (Year of the Tiger / Año del Tigre)",
+        "Jordan",
+        "$250.000",
+        "v1796988951/Zapatilla_%C3%BAnica_en_cat%C3%A1logo_KickVault-51_uqrlh7.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero hueso, gamuza café y guardabarros de pelo marrón. Placas salvia con caracteres dorados, ojales mostaza y forro verde.")],
+    ),
+
+    crear_producto(
+        110,
+        "Nike Dunk Low SE (Sanddrift / Hemp / Sail)",
+        "Nike",
+        "$250.000",
+        "v1796988954/Zapatilla_%C3%BAnica_sobre_fondo_gris_c%C3%A1lido-47_fgisib.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Base crema y gamuza topo, lengüeta de nailon y cordones beige, entresuela hueso y base gris topo.")],
+    ),
+
+    crear_producto(
+        111,
+        "Adidas Campus 00s (Grey Three / Cloud White / Off White)",
+        "Adidas",
+        "$250.000",
+        "v1796988953/Zapatilla_lateral_en_cat%C3%A1logo-48_tadxm0.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Gamuza gris, franjas blancas, lengüeta gruesa y cordones anchos blancos. Entresuela crema y goma miel.")],
+    ),
+
+    crear_producto(
+        112,
+        "Nike Kyrie 7 (Soundwave)",
+        "Nike",
+        "$310.000",
+        "v1796988952/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-50_wpj4fb.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Malla oscura translúcida con ondas amarillas y rojas, Swoosh aguamarina, dos aletas amarillas, Air Zoom Turbo y base dentada.")],
+    ),
+
+    crear_producto(
+        113,
+        "Nike Cortez Textile (Black / White / Metallic Silver)",
+        "Nike",
+        "$260.000",
+        "v1796988951/Zapatilla_%C3%BAnica_en_vista_lateral-52_tquucw.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Nailon y gamuza negros, doble Swoosh con borde blanco, etiqueta lateral Nike y suela blanca dentada con franja negra.")],
+    ),
+
+    crear_producto(
+        114,
+        "Air Jordan 13 Retro (Wolf Grey / White / True Red)",
+        "Jordan",
+        "$260.000",
+        "v1796988951/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-53_oofhhg.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco con hoyuelos, gamuza gris, holograma verde en el tobillo, Jumpman rojo y base roja con Zoom Air.")],
+    ),
+
+    crear_producto(
+        115,
+        "Puma Park Lifestyle (Puma White / Gold)",
+        "Puma",
+        "$260.000",
+        "v1796988950/Zapatilla_%C3%BAnica_en_estudio_gris_c%C3%A1lido-54_fds6zh.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco microperforado con logos bordados en oro, lengüeta acolchada, cordones gruesos y suela plataforma blanca.")],
+    ),
+
+    crear_producto(
+        116,
+        "New Balance 9060 (White / Black / Sea Salt)",
+        "New Balance",
+        "$250.000",
+        "v1796988949/Zapatilla_%C3%BAnica_vista_lateral-56_nfyyhy.png",
+        incluye=["Caja New Balance", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Malla y cuero blancos con N y acentos negros. ABZORB y SBS en entresuela hueso, talón traslúcido y suela negra tipo diamante.")],
+    ),
+
+    crear_producto(
+        117,
+        "Nike SB Dunk Low x Travis Scott (Cactus Jack / Bandana)",
+        "Nike",
+        "$260.000",
+        "v1796988948/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-58_h18onm.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Lona paisley con capa oculta cement print, nobuk beige, cuadros, Swooshes negro y rosa, cordones tipo soga y suela gum.")],
+        fotos_adicionales=["v1796988936/Zapatilla_deportiva_en_perfil_lateral-26_hzbrjf.png"],
+    ),
+
+    crear_producto(
+        118,
+        "Nike Air Max 90 (Black / White Patent Leather)",
+        "Nike",
+        "$250.000",
+        "v1796988949/Zapatilla_%C3%BAnica_en_estudio_beige-55_azsc3e.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Charol blanco y negro sobre malla, Jewel Swoosh, etiqueta amarilla y azul, Max Air visible y suela waffle negra.")],
+    ),
+
+    crear_producto(
+        119,
+        "Air Jordan 3 Retro (Lucky Green / White / Varsity Red)",
+        "Jordan",
+        "$250.000",
+        "v1796988948/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-57_bse5us.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco con Elephant Print gris, ojales y entresuela verdes, Jumpman rojo y cámara visible.")],
+        fotos_adicionales=["v1796988945/Zapatilla_deportiva_en_perfil_lateral-10_ozm0ct.png"],
+    ),
+
+    crear_producto(
+        120,
+        "Air Jordan 4 Retro (Cave Stone / Black)",
+        "Jordan",
+        "$260.000",
+        "v1796988948/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-60_z6e7pu.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Nobuk café grisáceo con alas, ojales, malla y cordones negros. Entresuela negra y cámara visible.")],
+    ),
+
+    crear_producto(
+        121,
+        "Air Jordan 3 Retro x J Balvin (Medellín Sunset)",
+        "Jordan",
+        "$260.000",
+        "v1796988947/Air_Jordan_3_Medell%C3%ADn_Sunset_lateral-4_vkxpvu.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Degradado amarillo, naranja y negro con carita de J Balvin. Cuero hueso con ribetes amarillos, Elephant Print gris y suela hielo.")],
+    ),
+
+    crear_producto(
+        122,
+        "Nike Air Max 97 (Triple White / Wolf Grey)",
+        "Nike",
+        "$250.000",
+        "v1796988943/Zapatilla_deportiva_en_perfil_lateral-12_piio3c.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Ondas reflectivas sobre malla y cuero blancos, unidad Max Air de punta a talón y mini Swoosh gris plata.")],
+    ),
+
+    crear_producto(
+        123,
+        "Air Jordan 1 Low OG x Travis Scott (Reverse Mocha)",
+        "Jordan",
+        "$260.000",
+        "v1796988942/Zapatilla_deportiva_de_perfil_izquierdo-13_p6jxrt.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Swoosh invertido crema sobre nobuk moca, paneles blancos, cordones encerados y bordados rojos Wings y Cactus Jack.")],
+    ),
+
+    crear_producto(
+        124,
+        "Air Jordan 4 RM (Canyon Rust / Pink Oxford / Sail)",
+        "Jordan",
+        "$260.000",
+        "v1796988942/Zapatilla_deportiva_en_perfil_lateral-14_sfkn7x.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Jaula malva, gamuza rosa antiguo y malla balística. Entresuela hueso, cámara visible y Jumpman trasero en relieve.")],
+    ),
+
+    crear_producto(
+        125,
+        "Nike Air More Uptempo (Roswell Rayguns)",
+        "Nike",
+        "$250.000",
+        "v1796988941/Zapatilla_deportiva_en_perfil_lateral-16_aqpozj.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco perforado con letras AIR tricolor, múltiples cámaras visibles, tiradores naranja y amarillo y alien bordado.")],
+    ),
+
+    crear_producto(
+        126,
+        "Adidas Yeezy Boost 700 (Wave Runner)",
+        "Adidas",
+        "$250.000",
+        "v1796988939/Zapatilla_deportiva_en_perfil_lateral-19_by7ddj.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Gamuza gris y negra, malla teal, cordones verde neón y óvalos naranja. Boost encapsulado y detalles reflectivos.")],
+    ),
+
+    crear_producto(
+        127,
+        "Air Jordan 1 Mid (Bred / Black / Gym Red)",
+        "Jordan",
+        "$250.000",
+        "v1796988939/Zapatilla_deportiva_en_perfil_lateral-22_tnrtlb.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero negro con puntera, Swoosh y cordones rojos. Wings negro, entresuela blanca con Air y suela roja.")],
+    ),
+
+    crear_producto(
+        128,
+        "Nike Air Max Plus (TN) (Sunrise / Sail / Solar Flare / Hyper Pink)",
+        "Nike",
+        "$260.000",
+        "v1796988942/Zapatilla_deportiva_en_perfil_lateral-15_ricweh.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Jaula degradada de rosa a naranja sobre malla blanca, cápsulas Tuned Air fucsia, puntera durazno y base mostaza.")],
+    ),
+
+    crear_producto(
+        129,
+        "Air Jordan 3 Retro SP x A Ma Maniére (Raised By Women)",
+        "Jordan",
+        "$260.000",
+        "v1796988942/Zapatilla_deportiva_en_perfil_lateral-17_t8kj2y.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Gamuza peluda gris con cuero blanco, entresuela Sail con bloque violeta, forro de satén gris y logos asimétricos.")],
+    ),
+
+    crear_producto(
+        130,
+        "Air Jordan 1 Low OG x Travis Scott (Black Olive / Panda)",
+        "Jordan",
+        "$250.000",
+        "v1796988940/Zapatilla_en_perfil_lateral_sobre_fondo_neutro-18_dmvx7q.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Swoosh blanco invertido y cuero blanco sobre base negra. Wings negro, etiqueta Nike Air y entresuela Sail.")],
+    ),
+
+    crear_producto(
+        131,
+        "Air Jordan 3 Retro SE (Patchwork / Camo)",
+        "Jordan",
+        "$250.000",
+        "v1796988939/Zapatilla_deportiva_en_perfil_lateral-21_fytn3j.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Gamuza, lona y sarga con camuflajes mezclados, reverso naranja, talón con velcro para parches y entresuela crema y negra.")],
+    ),
+
+    crear_producto(
+        132,
+        "Air Jordan 1 Low '85 (Metallic Purple / White)",
+        "Jordan",
+        "$260.000",
+        "v1796988939/Zapatilla_deportiva_en_perfil_lateral-23_rxw3mg.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco y Swoosh morado metálico, horma de 1985, Wings morado y cordones uva sobre suela morada.")],
+    ),
+
+    crear_producto(
+        133,
+        "Air Jordan 1 Low (White / University Red / Black)",
+        "Jordan",
+        "$250.000",
+        "v1796988938/Zapatilla_deportiva_en_perfil_lateral-24_yigrgu.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco perforado con Swoosh negro, cuello y base rojos, Wings bordado rojo y entresuela blanca con Air.")],
+    ),
+
+    crear_producto(
+        134,
+        "Air Jordan 3 Tinker (Air Trainer 1 / Bio Beige)",
+        "Jordan",
+        "$260.000",
+        "v1796988936/Zapatilla_realista_en_perfil_lateral-27_ptne8t.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Swoosh intercambiable con velcro, nobuk beige y Elephant Print negro, ojales neón, forro naranja y cámara visible.")],
+    ),
+
+    crear_producto(
+        135,
+        "Nike SB x Air Jordan 4 (Black / Pine Green)",
+        "Jordan",
+        "$260.000",
+        "v1796988936/Zapatilla_deportiva_en_perfil_lateral-29_dyfo4t.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Nobuk negro con acentos verde pino, alas y talón de goma flexible, Nike SB trasero y entresuela blanca con puntas gum.")],
+    ),
+
+    crear_producto(
+        136,
+        "Air Jordan 4 Retro (Cacao Wow / Geode Teal / Ale Brown)",
+        "Jordan",
+        "$260.000",
+        "v1796988937/Zapatilla_de_perfil_lateral_en_fondo_c%C3%A1lido-25_reqsty.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Paneles cacao, marrón y beige con alas Sail. Ojales y forro teal, entresuela moteada crema y suela gum.")],
+    ),
+
+    crear_producto(
+        137,
+        "Air Jordan 1 Low (Paris / White / Sky Grey)",
+        "Jordan",
+        "$250.000",
+        "v1796988934/Zapatilla_deportiva_en_perfil_lateral-28_ekedxd.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco con gamuza gris piedra, cuello azul cielo, placa PRS en los cordones, Wings en relieve y base gris.")],
+    ),
+
+    crear_producto(
+        138,
+        "Air Jordan 4 Retro OG SP x Nigel Sylvester (Brick by Brick)",
+        "Jordan",
+        "$260.000",
+        "v1796988936/Zapatilla_deportiva_en_perfil_lateral-30_xpsytc.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero y gamuza terracota con malla al tono, mini Swoosh blanco, BIKE AIR trasero, etiqueta Jordan Biking Co. y bloque Sail.")],
+    ),
+
+    crear_producto(
+        139,
+        "Air Jordan 3 Retro x KAWS (Companion Grey / White)",
+        "Jordan",
+        "$260.000",
+        "v1796988934/Zapatilla_en_perfil_lateral-31_swurhb.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Gamuza gris grabada con manos de Companion, cruz bordada, XX en lengüeta y figura en talón, base blanca y cámara visible.")],
+    ),
+
+    crear_producto(
+        140,
+        "Air Jordan 1 Mid SE (Dark Chocolate / Sail / Archaeo Brown)",
+        "Jordan",
+        "$260.000",
+        "v1796988935/Zapatilla_deportiva_en_perfil_lateral-32_hfsydw.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero crema, capas chocolate y Swoosh caramelo, Wings al tono, etiqueta café, entresuela blanca y base crema.")],
+    ),
+
+    crear_producto(
+        141,
+        "Nike Mind 001 x NOCTA (Iceman / Concept Light Blue)",
+        "Nike",
+        "$250.000",
+        "v1796988946/Mule_azul_con_estrellas_negras-6_zlzvzv.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Mule de espuma azul hielo, tres estrellas cromadas, microperforaciones, placa en el talón y 22 nodos.")],
+    ),
+
+    crear_producto(
+        142,
+        "Nike Hot Step Air Terra x NOCTA (Triple White / White Chrome)",
+        "Nike",
+        "$270.000",
+        "v1797022588/NOCTA_Hot_Step_2_blanco_y_plata_ithbgl.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco con franjas diagonales acolchadas y perforadas, Swoosh cromado, tres estrellas NOCTA y unidad Air ámbar en suela trail.")],
+    ),
+
+    crear_producto(
+        143,
+        "Puma x LaMelo Ball LaFrancé (Moment / Alpine Snow)",
+        "Puma",
+        "$270.000",
+        "v1796988977/Zapatilla_skate_marfil_con_cordones_gruesos-4_ixktzd.png",
+        incluye=["Caja Puma", "Medias Puma"],
+        caracteristicas=[("Diseño y detalles", "Silueta skate Y2K con lengüeta acolchada, paneles ovalados y cordones gruesos crema. Logo LF gótico, felino Puma, bordado LaFrancé y 1 of 1 en la puntera. Suela escultural en tonos Alpine Snow y Buttercream.")],
+    ),
+
+    crear_producto(
+        144,
+        "Nike Hot Step 2 x NOCTA (Black / Gunmetal)",
+        "Nike",
+        "$270.000",
+        "v1796988934/Nike_NOCTA_negro_en_estudio_sdekh9.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Capellada negra satinada con ondas y malla balística. Tres estrellas NOCTA en la lengüeta, mini Swoosh plateado en la puntera y ojales reflectivos. Cámara Air visible y pieza central cromada.")],
+    ),
+
+    crear_producto(
+        145,
+        "Adidas Forum Buckle Low x Bad Bunny (The First Café)",
+        "Adidas",
+        "$260.000",
+        "v1796988969/Zapatilla_deportiva_en_vista_lateral-12_yqeimo.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Gamuza peluda, cuero y lona en crema, arena tostada y café. Doble lengüeta con ojo y trébol azul, correa con broche metálico y cordones reflectivos. Suela caramelo y marrón con inserto miel y ajuste elástico en el talón.")],
+    ),
+
+    crear_producto(
+        146,
+        "Adidas Forum Buckle Low x Bad Bunny (Back to School / Triple Black)",
+        "Adidas",
+        "$260.000",
+        "v1796988969/Zapatilla_lateral_sobre_fondo_c%C3%A1lido-8_mkxckw.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cuero, gamuza y nailon negros. Doble lengüeta con ojo y trébol, correa desmontable y cordones reflectivos con puntas amarillo neón. Suela negra gruesa con logo Adidas en relieve.")],
+    ),
+
+    crear_producto(
+        147,
+        "Jordan Flight Court (Varsity Red / Muslin / Sail)",
+        "Jordan",
+        "$260.000",
+        "v1796988970/Zapatilla_%C3%BAnica_en_vista_lateral-7_ueciyl.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Perfil bajo inspirado en AJ3, AJ4 y AJ5 con gamuza roja y malla lateral. Flight bordado en blanco en el talón, ojales blancos y rojos y lengüeta acolchada. Entresuela roja y crema sobre goma Sail.")],
+    ),
+
+    crear_producto(
+        148,
+        "Adidas Forum Buckle Low x Bad Bunny (Last Forum / White / Grey)",
+        "Adidas",
+        "$260.000",
+        "v1796988946/Zapatilla_deportiva_en_perfil_lateral-7_a9kvxi.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco hueso, gamuza gris piedra y franjas gris medio. Doble lengüeta con ojo y trébol, hebilla semitraslúcida y elástico en el talón. Suela crema traslúcida que deja ver las costuras.")],
+    ),
+
+    crear_producto(
+        149,
+        "Nike V5 RNR (Burgundy Crush / Metallic Silver / Light Orewood Brown)",
+        "Nike",
+        "$250.000",
+        "v1796988966/Zapatilla_lateral_sobre_fondo_beige-16_stlb8a.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Malla vinotinto con paneles curvos plateados y beige. Swoosh 3D brillante, acentos reflectivos y cuello topo acolchado. Entresuela gruesa de espuma blanca con inserto vinotinto.")],
+    ),
+
+    crear_producto(
+        150,
+        "Nike Dunk Low (Grey Fog / White)",
+        "Nike",
+        "$250.000",
+        "v1796988967/Zapatilla_%C3%BAnica_en_vista_lateral-14_bpvtqb.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Base de cuero blanco con paneles, Swoosh y cordones gris niebla. Puntera perforada, cuello bajo acolchado y bordados Nike blancos. Entresuela de espuma blanca y base gris.")],
+    ),
+
+    crear_producto(
+        151,
+        "Nike SB Dunk Low x Yuto Horigome (Wolf Grey / Iron Grey / Sail)",
+        "Nike",
+        "$260.000",
+        "v1796988968/Zapatilla_%C3%BAnica_sobre_fondo_gris_c%C3%A1lido-11_tc6l9i.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco, gamuza gris azulada, Swoosh oliva grisáceo y talón café y rosa. Emblema de dos plumas y etiqueta de Yuto. Lengüeta acolchada, cordones blancos, plantilla Zoom Air y base café.")],
+    ),
+
+    crear_producto(
+        152,
+        "Louis Vuitton LV Skate Sneaker (White / Black Monogram)",
+        "Louis Vuitton",
+        "$260.000",
+        "",
+        incluye=["Caja Louis Vuitton", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Malla crema, cuero blanco, flor Monogram negra y acentos oscuros en el talón. Lengüeta LV since 54, cordones dobles y chapa Vuitton. Puntera cuadriculada y suela blanca con flores grabadas.")],
+    ),
+
+    crear_producto(
+        153,
+        "Nike P-6000 (Pure Platinum / Metallic Silver / Light Pumice)",
+        "Nike",
+        "$260.000",
+        "v1796988966/Zapatilla_deportiva_en_fondo_gris_c%C3%A1lido-15_a7dvkq.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Malla carbón con paneles cruzados blancos y plateados. Swoosh blanco moldeado con borde metálico y acentos salvia en ojales y entresuela. Suela gruesa y ligera color crema.")],
+    ),
+
+    crear_producto(
+        154,
+        "Air Jordan 4 Retro (Aluminum / White / Blue Tint)",
+        "Jordan",
+        "$250.000",
+        "v1796988966/Zapatilla_%C3%BAnica_en_vista_lateral-19_nfajky.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco, fondo celeste bajo la malla, alas lavanda y cordones celestes. Dije desmontable de flor azul y crema, Jumpman y Flight en la lengüeta. Suela blanca, crema y azul con Air visible.")],
+    ),
+
+    crear_producto(
+        155,
+        "Air Jordan 3 Retro (Lucky Shorts / Summit White / Hydrogen Blue)",
+        "Jordan",
+        "$250.000",
+        "v1796988966/Zapatilla_premium_en_perfil_lateral-17_ihk7ax.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Cuero blanco texturizado con gamuza Photon Dust en puntera y talón. Inspiración UNC, bloque trasero y ojales celestes con acentos Sail. Hangtag naranja Jumpman Air, cuello acolchado y Air en el talón.")],
+    ),
+
+    crear_producto(
+        156,
+        "Air Jordan 4 Retro (Black Cat)",
+        "Jordan",
+        "$250.000",
+        "v1796988945/Zapatilla_Air_Jordan_4_triple_black-8_h1kcud.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Nobuk negro mate con malla, cordones y alas negras. Ojales y entresuela en negro brillante. Hangtag naranja Jumpman Air, cámara oscurecida y cuello acolchado.")],
+    ),
+
+    crear_producto(
+        157,
+        "Adidas Superstar (Cloud White / Pulse Blue / Grey Five)",
+        "Adidas",
+        "$240.000",
+        "v1796988964/Zapatilla_lateral_en_estudio_gris_c%C3%A1lido-21_ulbist.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Franjas escalonadas de gamuza azul celeste y gris carbón. Cuero blanco con puntera de concha y perforaciones laterales. Talón gris oscuro, forro negro y suela blanca tipo espiga.")],
+    ),
+
+    crear_producto(
+        158,
+        "Air Jordan 1 Retro High OG (Shattered Backboard)",
+        "Jordan",
+        "$240.000",
+        "v1796988963/Zapatilla_%C3%BAnica_en_vista_lateral-24_wosznu.png",
+        incluye=["Caja Jordan", "Medias Jordan"],
+        caracteristicas=[("Diseño y detalles", "Paleta Starfish, negro y Sail inspirada en el partido de exhibición de 1985 en Italia. Cuero texturizado naranja y crema con Swoosh negro. Wings negro, etiqueta Nike Air naranja, entresuela crema y suela naranja.")],
+    ),
+
+    crear_producto(
+        159,
+        "Nike Air More Uptempo Low (Dark Grey / University Red)",
+        "Nike",
+        "$250.000",
+        "v1796988945/Nike_Air_More_Uptempo_rojo_y_gris-11_zhha7l.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Perfil bajo de cuero sintético gris oscuro con letras AIR en malla roja. Entresuela bicolor con Swoosh moldeado y Max Air de longitud completa. Mini Swoosh rojo, lengüeta de malla con tirador y cordones gruesos.")],
+    ),
+
+    crear_producto(
+        160,
+        "Nike Air More Uptempo Low (Black / Gum Light Brown)",
+        "Nike",
+        "$250.000",
+        "v1796988963/Zapatilla_lateral_en_cat%C3%A1logo-22_igsur6.png",
+        incluye=["Caja Nike", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Cuero sintético negro perforado y letras AIR acolchadas en malla negra. Entresuela negra con bloques y base de goma miel. Max Air de longitud completa, tiradores y mini Swoosh negro.")],
+    ),
+
+    crear_producto(
+        161,
+        "Adidas Superstar (Allover Debossed Trefoils / Savanna / Off White)",
+        "Adidas",
+        "$250.000",
+        "v1796988963/Zapatilla_lateral_sobre_fondo_gris_c%C3%A1lido-25_j6xys9.png",
+        incluye=["Caja Adidas", "Un par de medias blancas"],
+        caracteristicas=[("Diseño y detalles", "Gamuza arena con tréboles grabados. Placa dorada Adidas en los cordones anchos beige y ribete blanco en el talón. Puntera de concha y suela de espiga en blanco hueso.")],
     ),
 ]
