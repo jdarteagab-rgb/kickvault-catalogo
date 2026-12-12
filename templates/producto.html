@@ -15,7 +15,7 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='css/experiencia.css') }}">
 
     <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
-    <script defer src="{{ url_for('static', filename='js/experiencia.js') }}"></script>
+    <script defer src="{{ url_for('static', filename='js/experiencia.js', v='guia-eu') }}"></script>
 </head>
 
 <body>
@@ -319,7 +319,7 @@
                 {% for cm, eu in [('23,2', 36), ('23,8', 37), ('24,5', 38),
                                   ('25,2', 39), ('25,8', 40), ('26,5', 41),
                                   ('27,2', 42), ('27,8', 43), ('28,5', 44)] %}
-                    <tr>
+                    <tr data-cm="{{ cm|replace(',', '.') }}" data-eu="{{ eu }}">
                         <td>{% if eu == 38 %}<strong>{{ cm }}</strong>{% else %}{{ cm }}{% endif %}</td>
                         <td>{% if eu == 38 %}<strong>{{ eu }}</strong>{% else %}{{ eu }}{% endif %}</td>
                     </tr>
@@ -329,22 +329,16 @@
 
         <p>La referencia de KickVault es <strong>24,5 cm = 38 EU</strong>.
             Las demás medidas son aproximadas y el ajuste puede variar según la horma.
-            Si quedas entre dos tallas, envíanos tu medida para revisar este modelo.</p>
+            Si tu medida queda entre dos filas, te sugerimos la talla superior.</p>
 
         <form id="medida">
             <label>
                 Largo de tu pie en cm
-                <input name="cm"
-                       type="number"
-                       min="10"
-                       max="40"
-                       step="0.1"
-                       inputmode="decimal"
-                       placeholder="26,5"
-                       required>
+                <input id="largo-pie" name="cm" type="text" inputmode="decimal"
+                       placeholder="24,5" required>
             </label>
-
-            <button type="submit">Consultar mi talla por WhatsApp ↗</button>
+            <output id="resultado-talla" for="largo-pie" aria-live="polite"></output>
+            <button type="submit" disabled>Enviar mi talla por WhatsApp ↗</button>
         </form>
     </dialog>
 </body>

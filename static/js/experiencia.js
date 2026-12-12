@@ -331,14 +331,44 @@
 
         $("#abrir-guia").addEventListener("click", () => $("#guia").showModal());
 
-        $("#medida").addEventListener("submit", evento => {
+        const formulario = $("#medida");
+        const campo = formulario.elements.cm;
+        const resultado = $("#resultado-talla");
+        const enviar = formulario.querySelector("button");
+        const tallas = [...document.querySelectorAll("#guia tr[data-eu]")].map(fila => ({
+            cm: Number(fila.dataset.cm),
+            eu: fila.dataset.eu
+        }));
+
+        function actualizarTalla() {
+            const entrada = campo.value.trim();
+            const cm = Number(entrada.replace(",", "."));
+            let talla;
+            let mensaje = "";
+            if (entrada) {
+                if (!/^\d+(?:[.,]\d+)?$/.test(entrada)) {
+                    mensaje = "Escribe la medida en centímetros, por ejemplo 24,5.";
+                } else if (cm < tallas[0].cm || cm > tallas[tallas.length - 1].cm) {
+                    mensaje = "Tu medida está fuera del rango de esta guía.";
+                } else {
+                    talla = tallas.find(fila => cm <= fila.cm);
+                    mensaje = `Tu talla sugerida es ${talla.eu} EU.`;
+                }
+            }
+            resultado.textContent = mensaje;
+            enviar.disabled = !talla;
+            return talla;
+        }
+
+        campo.addEventListener("input", actualizarTalla);
+        actualizarTalla();
+        formulario.addEventListener("submit", evento => {
             evento.preventDefault();
-            const cm = evento.currentTarget.elements.cm.value.replace(".", ",");
+            const talla = actualizarTalla();
+            if (!talla) return;
             const url = new URL(`https://wa.me/${telefono}`);
-            url.searchParams.set(
-                "text",
-                `Hola, KickVault. Mi pie mide ${cm} cm. ¿Qué talla me recomiendan para ${nombre}?`
-            );
+            url.searchParams.set("text",
+                `Hola, KickVault. ¿Tienen ${nombre} en talla ${talla.eu} EU?`);
             window.open(url.href, "_blank", "noopener");
         });
 
